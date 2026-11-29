@@ -1,8 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nba.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Charlotte – Brooklyn Nets s-1
-https://emb.tvp21.xyz/p2p/?id=270085
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nba.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Charlotte – Brooklyn Nets s-2
-https://emb.tvp21.xyz/p2p/?id=270346
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Florida – Tampa Bay s-1
 https://emb.tvp21.xyz/p2p/?id=269850
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Florida – Tampa Bay s-2
@@ -45,6 +41,28 @@ https://emb.tvp21.xyz/p2p/?id=270144
 https://emb.tvp21.xyz/p2p/?id=271158
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Philadelphia – NY Islanders s-1
 https://emb.tvp21.xyz/p2p/?id=271163
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nba.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Milwaukee – Oklahoma s-1
+https://emb.tvp21.xyz/p2p/?id=270085
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nba.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Milwaukee – Oklahoma s-2
+https://emb.tvp21.xyz/p2p/?id=268891
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nba.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Milwaukee – Oklahoma s-3
+https://emb.tvp21.xyz/p2p/?id=269257
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nba.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Milwaukee – Oklahoma s-4
+https://emb.tvp21.xyz/p2p/?id=271557
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nba.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Chicago – Indiana s-1
+https://emb.tvp21.xyz/p2p/?id=270085
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nba.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Chicago – Indiana s-2
+https://emb.tvp21.xyz/p2p/?id=268577
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Dallas – Utah Mammoth s-1
+https://emb.tvp21.xyz/p2p/?id=268688
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Dallas – Utah Mammoth s-2
+https://emb.tvp21.xyz/p2p/?id=268822
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Dallas – Utah Mammoth s-3
+https://emb.tvp21.xyz/p2p/?id=268948
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Dallas – Utah Mammoth s-4
+https://emb.tvp21.xyz/p2p/?id=271662
+#EXTINF:-1 tvg-logo="https://img.magnific.com/free-vector/webinar-live-stream-broadcast-label-design_1017-59935.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Instituto – River Plate s-1
+https://emb.tvp21.xyz/p2p/?id=268944
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/cl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Colo Colo – La Serena s-1
 https://emb.tvp21.xyz/p2p/?id=271825
 #EXTINF:-1 tvg-logo="https://img.magnific.com/free-vector/webinar-live-stream-broadcast-label-design_1017-59935.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",GT1 Race Club s-1
@@ -55,3 +73,17 @@ https://emb.tvp21.xyz/p2p/?id=269074
 https://emb.tvp21.xyz/p2p/?id=271031
 #EXTINF:-1 tvg-logo="https://img.magnific.com/free-vector/webinar-live-stream-broadcast-label-design_1017-59935.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Santa Fe – Atletico Nacional s-3
 https://emb.tvp21.xyz/p2p/?id=271797
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/golf.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Australian Championships s-1
+https://emb.tvp21.xyz/p2p/?id=268820
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/golf.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Australian Championships s-2
+https://emb.tvp21.xyz/p2p/?id=272060
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/golf.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Australian Championships s-3
+https://emb.tvp21.xyz/p2p/?id=268995
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/golf.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Australian Championships s-4
+https://emb.tvp21.xyz/p2p/?id=270226
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/golf.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Australian Championships s-5
+https://emb.tvp21.xyz/p2p/?id=271208
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/golf.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Australian Championships s-6
+https://emb.tvp21.xyz/p2p/?id=271224
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/mx.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Atlas – Toluca s-1
+https://emb.tvp21.xyz/p2p/?id=268972
