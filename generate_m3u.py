@@ -8,8 +8,10 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-BASE_URL = "https://livetv.sx"
-LIST_URL = f"{BASE_URL}/enx/"
+FULL_BASE_URL = "https://livetv.sx"
+FULL_LIST_URL = f"{FULL_BASE_URL}/enx/"
+MOBILE_BASE_URL = "https://m.livetv.sx"
+
 ROOT_DIR = Path(__file__).resolve().parent
 MY_IMG_DIR = ROOT_DIR / "myimg"
 OUTPUT_M3U = ROOT_DIR / "live_events.m3u"
@@ -31,17 +33,14 @@ FALLBACK_IMG_URL = LIVE_IMG_URL
 GITHUB_REPO = os.getenv("GITHUB_REPOSITORY", "YOUR_USERNAME/YOUR_REPO")
 GITHUB_BRANCH = os.getenv("GITHUB_REF_NAME", "main")
 
-USER_AGENT = (
+DESKTOP_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
-
-DEFAULT_HEADERS = {
-    "User-Agent": USER_AGENT,
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Referer": f"{BASE_URL}/",
-}
+MOBILE_USER_AGENT = (
+    "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+)
 
 BLOCKED_URL_PATTERNS = (
     "getbanner.php",
@@ -60,17 +59,10 @@ BLOCKED_URL_PATTERNS = (
     "telegram.me",
     "instagram.com",
     "vk.com",
-    "/login",
-    "/signup",
-    "/register",
-    "/feedback",
-    "/faq",
-    "/license",
-    "/webmasterinfo",
 )
 
 
-def normalize_url(raw_url: str | None, base_url: str = BASE_URL) -> str | None:
+def normalize_url(raw_url: str | None, base_url: str = FULL_BASE_URL) -> str | None:
     if not raw_url:
         return None
     cleaned = raw_url.strip()
@@ -81,6 +73,11 @@ def normalize_url(raw_url: str | None, base_url: str = BASE_URL) -> str | None:
     if cleaned.startswith(("http://", "https://")):
         return cleaned
     return urljoin(base_url.rstrip("/") + "/", cleaned.lstrip("/"))
+
+
+def extract_event_id(url: str) -> str | None:
+    match = re.search(r"/(?:eventinfo|event)/(\d+)", url)
+    return match.group(1) if match else None
 
 
 def is_blocked_url(url: str) -> bool:
@@ -103,10 +100,18 @@ def is_cricket_event(img_url: str, title: str, comp: str) -> bool:
     )
 
 
-def fetch_html(url: str, referer: str | None = None, timeout: int = 20) -> str | None:
-    headers = dict(DEFAULT_HEADERS)
-    if referer:
-        headers["Referer"] = referer
+def fetch_html(
+    url: str,
+    referer: str | None = None,
+    user_agent: str = DESKTOP_USER_AGENT,
+    timeout: int = 20,
+) -> str | None:
+    headers = {
+        "User-Agent": user_agent,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": referer or f"{FULL_BASE_URL}/",
+    }
     try:
         resp = requests.get(url, headers=headers, timeout=timeout, allow_redirects=True)
         if resp.status_code >= 400:
@@ -148,17 +153,27 @@ def resolve_icon_url(img_url: str, default_url: str = FALLBACK_IMG_URL) -> str:
     return default_url
 
 
-def get_live_events(list_html: str) -> list[dict[str, str]]:
+def get_live_events_from_full_site(list_html: str) -> list[dict[str, str]]:
+    """Full site (livetv.sx/enx/) ke #upcoming se sirf live.gif wale live matches uthata hai."""
     soup = BeautifulSoup(list_html, "html.parser")
     events: list[dict[str, str]] = []
-    seen_hrefs: set[str] = set()
+    seen_ids: set[str] = set()
 
     upcoming_root = soup.select_one("#upcoming") or soup
     live_links = upcoming_root.select("a.live[href*='/eventinfo/'], a.live[href*='/event/']")
 
     for a in live_links:
-        href = normalize_url(a.get("href"))
-        if not href or href in seen_hrefs:
+        full_href = normalize_url(a.get("href"), base_url=FULL_BASE_URL)
+        if not full_href:
+            continue
+
+        container = a.find_parent("tr") or a.find_parent("td") or a.parent
+        # Strict check: sirf wahi match jo sach mein LIVE ho (live.gif present)
+        if not container or container.select_one("img[src*='live.gif']") is None:
+            continue
+
+        event_id = extract_event_id(full_href)
+        if not event_id or event_id in seen_ids:
             continue
 
         raw_title = a.get_text(" ", strip=True)
@@ -166,33 +181,29 @@ def get_live_events(list_html: str) -> list[dict[str, str]]:
         if not title:
             continue
 
-        container = a.find_parent("tr") or a.find_parent("td") or a.parent
-        has_live_indicator = (
-            (container is not None and container.select_one("img[src*='live.gif']") is not None)
-            or "live" in (a.get("class") or [])
-        )
-        if not has_live_indicator:
-            continue
-
-        seen_hrefs.add(href)
+        seen_ids.add(event_id)
 
         sport_icon = ""
         comp_text = ""
-        if container:
-            icon_tag = container.select_one("img[src*='/img/icons/']") or container.select_one("img[src]")
-            if icon_tag:
-                src = icon_tag.get("src") or ""
-                if "live.gif" not in src.lower():
-                    sport_icon = normalize_url(src) or ""
 
-            evdesc = container.select_one("span.evdesc")
-            if evdesc:
-                comp_text = re.sub(r"\s+", " ", html.unescape(evdesc.get_text(" ", strip=True))).strip()
+        icon_tag = container.select_one("img[src*='/img/icons/']") or container.select_one("img[src]")
+        if icon_tag:
+            src = icon_tag.get("src") or ""
+            if "live.gif" not in src.lower():
+                sport_icon = normalize_url(src, base_url=FULL_BASE_URL) or ""
+
+        evdesc = container.select_one("span.evdesc")
+        if evdesc:
+            comp_text = re.sub(r"\s+", " ", html.unescape(evdesc.get_text(" ", strip=True))).strip()
+
+        mobile_event_url = f"{MOBILE_BASE_URL}/enx/event/{event_id}/"
 
         events.append({
+            "event_id": event_id,
             "title": title,
             "comp": comp_text,
-            "href": href,
+            "href": mobile_event_url,
+            "full_href": full_href,
             "img": sport_icon,
         })
 
@@ -200,32 +211,31 @@ def get_live_events(list_html: str) -> list[dict[str, str]]:
 
 
 def get_event_embeds(event: dict[str, str]) -> list[str]:
-    event_html = fetch_html(event["href"], referer=LIST_URL, timeout=15)
+    """Mobile event page se sp-sources embed href links uthata hai."""
+    event_url = event["href"]
+    event_html = fetch_html(
+        event_url,
+        referer=f"{MOBILE_BASE_URL}/enx/",
+        user_agent=MOBILE_USER_AGENT,
+        timeout=15,
+    )
     if not event_html:
         return []
 
     soup = BeautifulSoup(event_html, "html.parser")
-    selectors = [
-        "ul.sp-sources li.sp-source a.sp-source__link[href]",
-        "a.sp-source__link[href]",
-        "a[href*='/export/webmaster/']",
-        "a[href*='webplayer']",
-        "a[href*='embed']",
-        "a[href*='stream']",
-        "a[href*='player']",
-        "a[href*='live']",
-    ]
+    anchors = soup.select("ul.sp-sources li.sp-source a.sp-source__link[href]")
+    if not anchors:
+        anchors = soup.select("a.sp-source__link[href]")
 
     valid_embeds: list[str] = []
-    for selector in selectors:
-        for el in soup.select(selector):
-            href_url = normalize_url(el.get("href"), base_url=event["href"])
-            if not href_url:
-                continue
-            if is_blocked_url(href_url):
-                continue
-            if href_url not in valid_embeds:
-                valid_embeds.append(href_url)
+    for a in anchors:
+        embed_url = normalize_url(a.get("href"), base_url=event_url)
+        if not embed_url:
+            continue
+        if is_blocked_url(embed_url):
+            continue
+        if embed_url not in valid_embeds:
+            valid_embeds.append(embed_url)
 
     return valid_embeds
 
@@ -253,11 +263,16 @@ def render_m3u(
 
 
 def build_m3us() -> tuple[str, str]:
-    list_html = fetch_html(LIST_URL, referer=f"{BASE_URL}/", timeout=25)
+    list_html = fetch_html(
+        FULL_LIST_URL,
+        referer=f"{FULL_BASE_URL}/",
+        user_agent=DESKTOP_USER_AGENT,
+        timeout=25,
+    )
     if not list_html:
-        raise RuntimeError("Failed to fetch main broadcast list page.")
+        raise RuntimeError("Failed to fetch full broadcast list page.")
 
-    live_events = get_live_events(list_html)
+    live_events = get_live_events_from_full_site(list_html)
     results_by_index: dict[int, list[str]] = {}
 
     with ThreadPoolExecutor(max_workers=10) as executor:
