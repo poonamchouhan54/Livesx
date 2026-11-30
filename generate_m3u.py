@@ -18,6 +18,8 @@ CRICKET_OUTPUT_M3U = ROOT_DIR / "cricket_events.m3u"
 GROUP_NAME = "✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨"
 CRICKET_GROUP_NAME = "✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨"
 
+CRICKET_SPORT_ID = "41"
+
 FALLBACK_IMG_URL = (
     "https://img.magnific.com/free-vector/"
     "webinar-live-stream-broadcast-label-design_1017-59935.jpg"
@@ -64,14 +66,14 @@ def is_youtube_url(url: str) -> bool:
     )
 
 
-def is_cricket_logo(logo_url: str, raw_img_url: str = "") -> bool:
-    """Check karta hai ki channel/event cricket logo le raha hai ya nahi."""
-    logo_name = os.path.basename(urlparse(logo_url).path).lower()
-    raw_name = os.path.basename(urlparse(raw_img_url).path).lower()
-    return (
-        "cricket" in logo_name
-        or "cricket" in raw_name
-        or "/myimg/cricket" in logo_url.lower()
+def is_cricket_event(sport_id: str, title: str, comp: str) -> bool:
+    """data-sport='41' ya competition/title ke basis par cricket detect karta hai."""
+    if sport_id.strip() == CRICKET_SPORT_ID:
+        return True
+    combined = f"{title} {comp}".lower()
+    return any(
+        kw in combined
+        for kw in ("cricket", "odi", "t20", "test", "wbbl", "bbl", "ipl", "psl")
     )
 
 
@@ -94,12 +96,10 @@ def find_custom_icon(safe_name: str, base_stem: str) -> str | None:
     if not MY_IMG_DIR.exists() or not MY_IMG_DIR.is_dir():
         return None
 
-    # Pehle exact filename check karein (jaise es.gif)
     exact_path = MY_IMG_DIR / safe_name
     if exact_path.is_file():
         return f"https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/myimg/{safe_name}"
 
-    # Phir common extensions ke saath <stem> check karein (jaise es.png, es.jpg, es.webp)
     for ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"):
         candidate = MY_IMG_DIR / f"{base_stem}{ext}"
         if candidate.is_file():
@@ -129,28 +129,57 @@ def get_live_events(list_html: str) -> list[dict[str, str]]:
     events: list[dict[str, str]] = []
     seen_hrefs: set[str] = set()
 
-    for li in soup.select("ul#broadcasts li[data-search-item]"):
-        live_span = li.select_one("span.live")
-        if not live_span:
+    # Naya mobile layout: ul.m-match-list li.m-match--live
+    match_items = soup.select("ul.m-match-list li.m-match--live")
+    if not match_items:
+        # Purana fallback agar kabhi purana layout aaye
+        match_items = soup.select("ul#broadcasts li[data-search-item]")
+
+    for li in match_items:
+        # Naye layout mein class 'm-match--live' ya 'span.m-badge-live' hota hai
+        classes = li.get("class") or []
+        is_live = (
+            "m-match--live" in classes
+            or li.select_one("span.m-badge-live") is not None
+            or li.select_one("span.live") is not None
+        )
+        if not is_live:
             continue
 
-        title_div = li.select_one("div.title")
-        link_tag = title_div.select_one("a[href]") if title_div else None
-        img_tag = li.select_one("div.logo img[src]")
+        link_tag = li.select_one("a.m-match__link[href]") or li.select_one("div.title a[href]")
+        if not link_tag:
+            continue
 
-        raw_title = title_div.get_text(" ", strip=True) if title_div else ""
+        title_el = (
+            li.select_one("span.m-match__title .m-marquee__text")
+            or li.select_one("span.m-match__title")
+            or li.select_one("div.title")
+        )
+        comp_el = (
+            li.select_one("span.m-match__comp .m-marquee__text")
+            or li.select_one("span.m-match__comp")
+        )
+
+        raw_title = title_el.get_text(" ", strip=True) if title_el else ""
+        comp_text = comp_el.get_text(" ", strip=True) if comp_el else ""
         title = re.sub(r"\s+", " ", html.unescape(raw_title)).strip()
-        href = normalize_url(link_tag.get("href") if link_tag else None)
-        img = normalize_url(img_tag.get("src") if img_tag else None) or ""
+        comp = re.sub(r"\s+", " ", html.unescape(comp_text)).strip()
+        sport_id = (li.get("data-sport") or "").strip()
 
-        if not title or not href:
-            continue
-        if href in seen_hrefs:
+        href = normalize_url(link_tag.get("href"))
+        if not title or not href or href in seen_hrefs:
             continue
         seen_hrefs.add(href)
 
+        # Naye layout mein row img nahi hai, isliye seedha FALLBACK_IMG_URL
+        img_tag = li.select_one("div.logo img[src]")
+        raw_img = normalize_url(img_tag.get("src")) if img_tag else None
+        img = raw_img or FALLBACK_IMG_URL
+
         events.append({
             "title": title,
+            "comp": comp,
+            "sport_id": sport_id,
             "href": href,
             "img": img,
         })
@@ -164,17 +193,30 @@ def get_event_embeds(event: dict[str, str]) -> list[str]:
         return []
 
     soup = BeautifulSoup(event_html, "html.parser")
-    anchors = soup.select("ul.sp-sources li.sp-source a.sp-source__link[href]")
+    selectors = [
+        "ul.sp-sources li.sp-source a.sp-source__link[href]",
+        "a.sp-source__link[href]",
+        "[data-stream][data-stream]",
+        "[data-src]",
+        "iframe[src]",
+    ]
 
     valid_embeds: list[str] = []
-    for a in anchors:
-        embed_url = normalize_url(a.get("href"))
-        if not embed_url:
-            continue
-        if is_youtube_url(embed_url):
-            continue
-        if embed_url not in valid_embeds:
-            valid_embeds.append(embed_url)
+    for selector in selectors:
+        for el in soup.select(selector):
+            raw_link = (
+                el.get("href")
+                or el.get("data-stream")
+                or el.get("data-src")
+                or el.get("src")
+            )
+            embed_url = normalize_url(raw_link, base_url=event["href"])
+            if not embed_url:
+                continue
+            if is_youtube_url(embed_url):
+                continue
+            if embed_url not in valid_embeds:
+                valid_embeds.append(embed_url)
 
     return valid_embeds
 
@@ -240,7 +282,7 @@ def build_m3us() -> tuple[str, str]:
         final_logo = logo_map.get(event["img"], FALLBACK_IMG_URL)
         entry = (event, embeds, final_logo)
 
-        if is_cricket_logo(final_logo, event["img"]):
+        if is_cricket_event(event.get("sport_id", ""), event.get("title", ""), event.get("comp", "")):
             cricket_items.append(entry)
         else:
             main_items.append(entry)
