@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-BASE_URL = "https://m.livetv.sx"
+BASE_URL = "https://livetv.sx"
 LIST_URL = f"{BASE_URL}/enx/"
 ROOT_DIR = Path(__file__).resolve().parent
 MY_IMG_DIR = ROOT_DIR / "myimg"
@@ -17,8 +17,6 @@ CRICKET_OUTPUT_M3U = ROOT_DIR / "cricket_events.m3u"
 
 GROUP_NAME = "✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨"
 CRICKET_GROUP_NAME = "✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨"
-
-CRICKET_SPORT_ID = "41"
 
 LIVE_IMG_URL = (
     "https://encrypted-tbn0.gstatic.com/images?"
@@ -36,8 +34,8 @@ GITHUB_REPO = os.getenv("GITHUB_REPOSITORY", "YOUR_USERNAME/YOUR_REPO")
 GITHUB_BRANCH = os.getenv("GITHUB_REF_NAME", "main")
 
 USER_AGENT = (
-    "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
 
 DEFAULT_HEADERS = {
@@ -71,11 +69,9 @@ def is_youtube_url(url: str) -> bool:
     )
 
 
-def is_cricket_event(sport_id: str, title: str, comp: str) -> bool:
-    """data-sport='41' ya competition/title ke basis par cricket detect karta hai."""
-    if sport_id.strip() == CRICKET_SPORT_ID:
-        return True
-    combined = f"{title} {comp}".lower()
+def is_cricket_event(img_url: str, title: str, comp: str) -> bool:
+    icon_name = os.path.basename(urlparse(img_url).path).lower()
+    combined = f"{icon_name} {title} {comp}".lower()
     return any(
         kw in combined
         for kw in ("cricket", "odi", "t20", "test", "wbbl", "bbl", "ipl", "psl")
@@ -134,57 +130,49 @@ def get_live_events(list_html: str) -> list[dict[str, str]]:
     events: list[dict[str, str]] = []
     seen_hrefs: set[str] = set()
 
-    # Naya mobile layout: ul.m-match-list li.m-match--live
-    match_items = soup.select("ul.m-match-list li.m-match--live")
-    if not match_items:
-        # Purana fallback agar kabhi purana layout aaye
-        match_items = soup.select("ul#broadcasts li[data-search-item]")
+    # Desktop layout: #upcoming block ke andar live events
+    upcoming_root = soup.select_one("#upcoming") or soup
+    live_links = upcoming_root.select("a.live[href*='/eventinfo/'], a.live[href*='/event/']")
 
-    for li in match_items:
-        classes = li.get("class") or []
-        is_live = (
-            "m-match--live" in classes
-            or li.select_one("span.m-badge-live") is not None
-            or li.select_one("span.live") is not None
-        )
-        if not is_live:
+    for a in live_links:
+        href = normalize_url(a.get("href"))
+        if not href or href in seen_hrefs:
             continue
 
-        link_tag = li.select_one("a.m-match__link[href]") or li.select_one("div.title a[href]")
-        if not link_tag:
-            continue
-
-        title_el = (
-            li.select_one("span.m-match__title .m-marquee__text")
-            or li.select_one("span.m-match__title")
-            or li.select_one("div.title")
-        )
-        comp_el = (
-            li.select_one("span.m-match__comp .m-marquee__text")
-            or li.select_one("span.m-match__comp")
-        )
-
-        raw_title = title_el.get_text(" ", strip=True) if title_el else ""
-        comp_text = comp_el.get_text(" ", strip=True) if comp_el else ""
+        raw_title = a.get_text(" ", strip=True)
         title = re.sub(r"\s+", " ", html.unescape(raw_title)).strip()
-        comp = re.sub(r"\s+", " ", html.unescape(comp_text)).strip()
-        sport_id = (li.get("data-sport") or "").strip()
-
-        href = normalize_url(link_tag.get("href"))
-        if not title or not href or href in seen_hrefs:
+        if not title:
             continue
+
+        # Parent row/container se sport icon aur competition text nikaalein
+        container = a.find_parent("tr") or a.find_parent("td") or a.parent
+        has_live_indicator = (
+            (container is not None and container.select_one("img[src*='live.gif']") is not None)
+            or "live" in (a.get("class") or [])
+        )
+        if not has_live_indicator:
+            continue
+
         seen_hrefs.add(href)
 
-        img_tag = li.select_one("div.logo img[src]")
-        raw_img = normalize_url(img_tag.get("src")) if img_tag else None
-        img = raw_img or ""
+        sport_icon = ""
+        comp_text = ""
+        if container:
+            icon_tag = container.select_one("img[src*='/img/icons/']") or container.select_one("img[src]")
+            if icon_tag:
+                src = icon_tag.get("src") or ""
+                if "live.gif" not in src.lower():
+                    sport_icon = normalize_url(src) or ""
+
+            evdesc = container.select_one("span.evdesc")
+            if evdesc:
+                comp_text = re.sub(r"\s+", " ", html.unescape(evdesc.get_text(" ", strip=True))).strip()
 
         events.append({
             "title": title,
-            "comp": comp,
-            "sport_id": sport_id,
+            "comp": comp_text,
             "href": href,
-            "img": img,
+            "img": sport_icon,
         })
 
     return events
@@ -199,9 +187,10 @@ def get_event_embeds(event: dict[str, str]) -> list[str]:
     selectors = [
         "ul.sp-sources li.sp-source a.sp-source__link[href]",
         "a.sp-source__link[href]",
-        "[data-stream][data-stream]",
-        "[data-src]",
+        "a[href*='/export/webmaster/']",
         "iframe[src]",
+        "[data-stream]",
+        "[data-src]",
     ]
 
     valid_embeds: list[str] = []
@@ -209,9 +198,9 @@ def get_event_embeds(event: dict[str, str]) -> list[str]:
         for el in soup.select(selector):
             raw_link = (
                 el.get("href")
+                or el.get("src")
                 or el.get("data-stream")
                 or el.get("data-src")
-                or el.get("src")
             )
             embed_url = normalize_url(raw_link, base_url=event["href"])
             if not embed_url:
@@ -275,7 +264,7 @@ def build_m3us() -> tuple[str, str]:
             continue
 
         is_cricket = is_cricket_event(
-            event.get("sport_id", ""),
+            event.get("img", ""),
             event.get("title", ""),
             event.get("comp", ""),
         )
