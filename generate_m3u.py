@@ -28,8 +28,6 @@ CRICKET_IMG_URL = (
 )
 FALLBACK_IMG_URL = LIVE_IMG_URL
 
-# GitHub Actions mein GITHUB_REPOSITORY automatically set hota hai,
-# local par chalate waqt yahan "username/repo" likh sakte hain.
 GITHUB_REPO = os.getenv("GITHUB_REPOSITORY", "YOUR_USERNAME/YOUR_REPO")
 GITHUB_BRANCH = os.getenv("GITHUB_REF_NAME", "main")
 
@@ -45,12 +43,38 @@ DEFAULT_HEADERS = {
     "Referer": f"{BASE_URL}/",
 }
 
+BLOCKED_URL_PATTERNS = (
+    "getbanner.php",
+    "zone_id=",
+    "ads.livetv",
+    "googletagmanager.com",
+    "google-analytics.com",
+    "doubleclick.net",
+    "googlesyndication.com",
+    "chateor.com",
+    "live-tv.top",
+    "facebook.com",
+    "twitter.com",
+    "x.com",
+    "t.me/",
+    "telegram.me",
+    "instagram.com",
+    "vk.com",
+    "/login",
+    "/signup",
+    "/register",
+    "/feedback",
+    "/faq",
+    "/license",
+    "/webmasterinfo",
+)
+
 
 def normalize_url(raw_url: str | None, base_url: str = BASE_URL) -> str | None:
     if not raw_url:
         return None
     cleaned = raw_url.strip()
-    if not cleaned:
+    if not cleaned or cleaned.startswith(("#", "javascript:", "mailto:", "tel:")):
         return None
     if cleaned.startswith("//"):
         return "https:" + cleaned
@@ -59,14 +83,15 @@ def normalize_url(raw_url: str | None, base_url: str = BASE_URL) -> str | None:
     return urljoin(base_url.rstrip("/") + "/", cleaned.lstrip("/"))
 
 
-def is_youtube_url(url: str) -> bool:
+def is_blocked_url(url: str) -> bool:
+    lowered = url.lower()
     host = (urlparse(url).hostname or "").lower()
-    if not host:
-        return False
-    return any(
+    if any(
         domain in host
         for domain in ("youtube.com", "youtu.be", "youtube-nocookie.com")
-    )
+    ):
+        return True
+    return any(pattern in lowered for pattern in BLOCKED_URL_PATTERNS)
 
 
 def is_cricket_event(img_url: str, title: str, comp: str) -> bool:
@@ -93,7 +118,6 @@ def fetch_html(url: str, referer: str | None = None, timeout: int = 20) -> str |
 
 
 def find_custom_icon(safe_name: str, base_stem: str) -> str | None:
-    """myimg/ folder mein usi naam ki file check karta hai; mile toh raw URL return karta hai."""
     if not MY_IMG_DIR.exists() or not MY_IMG_DIR.is_dir():
         return None
 
@@ -110,7 +134,6 @@ def find_custom_icon(safe_name: str, base_stem: str) -> str | None:
 
 
 def resolve_icon_url(img_url: str, default_url: str = FALLBACK_IMG_URL) -> str:
-    """Pehle myimg/ check karta hai, nahi mile toh default_url return karta hai."""
     if not img_url:
         return default_url
 
@@ -130,7 +153,6 @@ def get_live_events(list_html: str) -> list[dict[str, str]]:
     events: list[dict[str, str]] = []
     seen_hrefs: set[str] = set()
 
-    # Desktop layout: #upcoming block ke andar live events
     upcoming_root = soup.select_one("#upcoming") or soup
     live_links = upcoming_root.select("a.live[href*='/eventinfo/'], a.live[href*='/event/']")
 
@@ -144,7 +166,6 @@ def get_live_events(list_html: str) -> list[dict[str, str]]:
         if not title:
             continue
 
-        # Parent row/container se sport icon aur competition text nikaalein
         container = a.find_parent("tr") or a.find_parent("td") or a.parent
         has_live_indicator = (
             (container is not None and container.select_one("img[src*='live.gif']") is not None)
@@ -188,27 +209,23 @@ def get_event_embeds(event: dict[str, str]) -> list[str]:
         "ul.sp-sources li.sp-source a.sp-source__link[href]",
         "a.sp-source__link[href]",
         "a[href*='/export/webmaster/']",
-        "iframe[src]",
-        "[data-stream]",
-        "[data-src]",
+        "a[href*='webplayer']",
+        "a[href*='embed']",
+        "a[href*='stream']",
+        "a[href*='player']",
+        "a[href*='live']",
     ]
 
     valid_embeds: list[str] = []
     for selector in selectors:
         for el in soup.select(selector):
-            raw_link = (
-                el.get("href")
-                or el.get("src")
-                or el.get("data-stream")
-                or el.get("data-src")
-            )
-            embed_url = normalize_url(raw_link, base_url=event["href"])
-            if not embed_url:
+            href_url = normalize_url(el.get("href"), base_url=event["href"])
+            if not href_url:
                 continue
-            if is_youtube_url(embed_url):
+            if is_blocked_url(href_url):
                 continue
-            if embed_url not in valid_embeds:
-                valid_embeds.append(embed_url)
+            if href_url not in valid_embeds:
+                valid_embeds.append(href_url)
 
     return valid_embeds
 
