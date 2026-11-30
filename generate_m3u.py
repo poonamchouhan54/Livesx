@@ -20,10 +20,15 @@ CRICKET_GROUP_NAME = "✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨"
 
 CRICKET_SPORT_ID = "41"
 
-FALLBACK_IMG_URL = (
-    "https://img.magnific.com/free-vector/"
-    "webinar-live-stream-broadcast-label-design_1017-59935.jpg"
+LIVE_IMG_URL = (
+    "https://encrypted-tbn0.gstatic.com/images?"
+    "q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10"
 )
+CRICKET_IMG_URL = (
+    "https://play-lh.googleusercontent.com/"
+    "6UdXS80c2Ro81aF2HRmtppJuu6o1IEC07II7QvwgXzldct4U7EhqykrGCRcF6QtWAalPnjDOYhnTQ9_ckE9W"
+)
+FALLBACK_IMG_URL = LIVE_IMG_URL
 
 # GitHub Actions mein GITHUB_REPOSITORY automatically set hota hai,
 # local par chalate waqt yahan "username/repo" likh sakte hain.
@@ -108,10 +113,10 @@ def find_custom_icon(safe_name: str, base_stem: str) -> str | None:
     return None
 
 
-def resolve_icon_url(img_url: str) -> str:
-    """Pehle myimg/ check karta hai, nahi mile toh fallback URL return karta hai."""
+def resolve_icon_url(img_url: str, default_url: str = FALLBACK_IMG_URL) -> str:
+    """Pehle myimg/ check karta hai, nahi mile toh default_url return karta hai."""
     if not img_url:
-        return FALLBACK_IMG_URL
+        return default_url
 
     parsed_name = os.path.basename(urlparse(img_url).path) or "icon.png"
     safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", parsed_name)
@@ -121,7 +126,7 @@ def resolve_icon_url(img_url: str) -> str:
     if custom_url:
         return custom_url
 
-    return FALLBACK_IMG_URL
+    return default_url
 
 
 def get_live_events(list_html: str) -> list[dict[str, str]]:
@@ -136,7 +141,6 @@ def get_live_events(list_html: str) -> list[dict[str, str]]:
         match_items = soup.select("ul#broadcasts li[data-search-item]")
 
     for li in match_items:
-        # Naye layout mein class 'm-match--live' ya 'span.m-badge-live' hota hai
         classes = li.get("class") or []
         is_live = (
             "m-match--live" in classes
@@ -171,10 +175,9 @@ def get_live_events(list_html: str) -> list[dict[str, str]]:
             continue
         seen_hrefs.add(href)
 
-        # Naye layout mein row img nahi hai, isliye seedha FALLBACK_IMG_URL
         img_tag = li.select_one("div.logo img[src]")
         raw_img = normalize_url(img_tag.get("src")) if img_tag else None
-        img = raw_img or FALLBACK_IMG_URL
+        img = raw_img or ""
 
         events.append({
             "title": title,
@@ -263,14 +266,6 @@ def build_m3us() -> tuple[str, str]:
             except Exception:
                 results_by_index[idx] = []
 
-    unique_imgs = {
-        ev["img"] for idx, ev in enumerate(live_events)
-        if results_by_index.get(idx)
-    }
-    logo_map: dict[str, str] = {}
-    for src_img in unique_imgs:
-        logo_map[src_img] = resolve_icon_url(src_img)
-
     main_items: list[tuple[dict[str, str], list[str], str]] = []
     cricket_items: list[tuple[dict[str, str], list[str], str]] = []
 
@@ -279,10 +274,16 @@ def build_m3us() -> tuple[str, str]:
         if not embeds:
             continue
 
-        final_logo = logo_map.get(event["img"], FALLBACK_IMG_URL)
+        is_cricket = is_cricket_event(
+            event.get("sport_id", ""),
+            event.get("title", ""),
+            event.get("comp", ""),
+        )
+        default_logo = CRICKET_IMG_URL if is_cricket else LIVE_IMG_URL
+        final_logo = resolve_icon_url(event.get("img", ""), default_url=default_logo)
         entry = (event, embeds, final_logo)
 
-        if is_cricket_event(event.get("sport_id", ""), event.get("title", ""), event.get("comp", "")):
+        if is_cricket:
             cricket_items.append(entry)
         else:
             main_items.append(entry)
