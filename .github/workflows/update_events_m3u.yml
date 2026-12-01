@@ -15,13 +15,13 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          node-version: "20"
+          python-version: "3.11"
 
       - name: Run script
-        run: node update_events_m3u.js
+        run: python update_events_m3u.py
 
       - name: Commit changes
         run: |
