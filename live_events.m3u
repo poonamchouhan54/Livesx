@@ -1,8 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",UK Championship s-1
-https://emb.tvp27.xyz/p2p/?id=268834
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",UK Championship s-2
-https://emb.tvp27.xyz/p2p/?id=269484
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Concordia Chiajna – CFR Cluj s-1
 https://emb.tvp27.xyz/p2p/?id=271170
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/tr.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Isparta 32 Spor – Alanyaspor s-1
@@ -16,11 +12,11 @@ https://emb.tvp27.xyz/p2p/?id=270973
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/u17wc.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",France U-17 – Uganda U-17 s-1
 https://emb.tvp27.xyz/p2p/?id=269563
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/u17wc.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",France U-17 – Uganda U-17 s-2
-https://emb.tvp27.xyz/p2p/?id=272041
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/u17wc.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",France U-17 – Uganda U-17 s-3
 https://emb.tvp27.xyz/p2p/?id=268869
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/u17wc.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",France U-17 – Uganda U-17 s-4
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/u17wc.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",France U-17 – Uganda U-17 s-3
 https://emb.tvp27.xyz/p2p/?id=270459
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/u17wc.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",France U-17 – Uganda U-17 s-4
+https://emb.tvp27.xyz/p2p/?id=272041
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Ak Bars – Salavat Yulaev s-1
 https://emb.tvp27.xyz/p2p/?id=270944
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Ak Bars – Salavat Yulaev s-2
@@ -31,3 +27,11 @@ https://emb.apl720.online/player/live.php?id=242328&w=512&h=288
 https://emb.tvp27.xyz/p2p/?id=270509
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/basket.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Zalgiris 2 – Neptunas-Akvaservis s-1
 https://www.lrt.lt/mediateka/tiesiogiai/live21*700,0,380,80
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Finland (W) – Italy (W) s-1
+https://emb.tvp27.xyz/p2p/?id=271699
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Finland (W) – Italy (W) s-2
+https://emb.tvp27.xyz/p2p/?id=271702
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Grand Slam of Curling s-1
+https://emb.tvp27.xyz/p2p/?id=269855
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leoes Porto Salvo (W) – Torreense (W) s-1
+https://emb.tvp27.xyz/p2p/?id=268991
