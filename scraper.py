@@ -1,7 +1,6 @@
-import os
 import re
 import asyncio
-from datetime import datetime, timezone
+from datetime import datetime
 from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 import requests
@@ -29,45 +28,55 @@ def fetch_html(url: str, referer: str | None = None) -> str:
 
 def is_post_live(html: str, title: str = "") -> bool:
     """
-    Check if a post is currently live or countdown has finished.
-    Tune this logic according to what appears on watchwrestling.ae post pages.
+    Distinguish live stream pages ('Live Now!!!', 'Watch Live Streaming', 'Livestream 1/2/3',
+    'watch.php', 'sawlive') from replay/VoD pages ('Full Show' with TopHd / Dailymotion / OK Video).
     """
     soup = BeautifulSoup(html, "html.parser")
     text_lower = soup.get_text(" ", strip=True).lower()
+    html_lower = html.lower()
 
-    if "live now" in text_lower:
+    has_live_ui = (
+        "live now" in text_lower
+        or "watch live streaming" in text_lower
+        or "livestream 1" in text_lower
+        or "watch.php" in html_lower
+        or "sawlive" in html_lower
+    )
+
+    is_replay_only = (
+        "full show" in text_lower
+        and any(h in text_lower for h in ("tophd", "dailymotion", "ok video"))
+        and not has_live_ui
+    )
+
+    if is_replay_only:
+        return False
+
+    if has_live_ui:
         return True
 
-    # Check countdown target attribute if present: e.g. data-total="December 4 2026 06:00:00"
     countdown = soup.select_one("#demo-countdown[data-total]")
     if countdown and countdown.has_attr("data-total"):
         raw_dt = countdown["data-total"].strip()
         for fmt in ("%B %d %Y %H:%M:%S", "%b %d %Y %H:%M:%S", "%Y-%m-%d %H:%M:%S"):
             try:
                 target_dt = datetime.strptime(raw_dt, fmt)
-                now_dt = datetime.now()
-                if now_dt >= target_dt:
+                if datetime.now() >= target_dt:
                     return True
                 break
             except ValueError:
                 continue
-
-    # Fallback: if stream buttons exist and title/text explicitly says live
-    has_stream_links = bool(re.search(r"watch\.php|/embed/", html, re.IGNORECASE))
-    if has_stream_links and ("live" in title.lower()):
-        return True
 
     return False
 
 
 def extract_candidate_links_from_post(post_html: str, post_url: str) -> list[str]:
     """
-    Extract watch.php / embed / player links from post HTML (including hidden textareas/scripts).
+    Extract watch.php / embed / iframe / player links from post HTML, scripts, or hidden textareas.
     """
     found = []
-
-    # 1. Standard <a> and <iframe> tags
     soup = BeautifulSoup(post_html, "html.parser")
+
     for tag in soup.find_all(["a", "iframe"]):
         for attr in ("href", "src", "data-src"):
             val = tag.get(attr)
@@ -76,7 +85,6 @@ def extract_candidate_links_from_post(post_html: str, post_url: str) -> list[str
                 if any(k in full_url.lower() for k in ("watch.php", "/embed/", "sawlive", "player")):
                     found.append(full_url)
 
-    # 2. Regex inside raw HTML / scripts / hidden textareas
     raw_matches = re.findall(
         r"""https?://[^\s"'<>()]+(?:watch\.php\?[^\s"'<>()]+|/embed/[^\s"'<>()]+)""",
         post_html,
@@ -85,7 +93,6 @@ def extract_candidate_links_from_post(post_html: str, post_url: str) -> list[str
     for m in raw_matches:
         found.append(m.strip())
 
-    # Deduplicate while preserving order
     unique = []
     seen = set()
     for u in found:
@@ -95,10 +102,9 @@ def extract_candidate_links_from_post(post_html: str, post_url: str) -> list[str
     return unique
 
 
-async def sniff_m3u8_from_embed(browser, embed_url: str, referer_url: str, timeout_sec: int = 18):
+async def sniff_m3u8_from_embed(browser, embed_url: str, referer_url: str, timeout_sec: int = 20):
     """
     Open an embed or watch page in background and capture .m3u8 URL + request headers.
-    Returns dict: {"url": ..., "referer": ..., "origin": ..., "user_agent": ...} or None.
     """
     context = await browser.new_context(
         user_agent=DEFAULT_HEADERS["User-Agent"],
@@ -123,13 +129,22 @@ async def sniff_m3u8_from_embed(browser, embed_url: str, referer_url: str, timeo
 
     try:
         await page.goto(embed_url, referer=referer_url, wait_until="domcontentloaded", timeout=timeout_sec * 1000)
-        # Wait a bit for nested iframes / JS players to trigger .m3u8 requests
-        for _ in range(8):
+
+        # Try clicking play/close-ad buttons if present to trigger player loading
+        for selector in ("button", ".jw-icon-display", ".vjs-big-play-button", "video"):
+            try:
+                loc = page.locator(selector).first
+                if await loc.count() > 0 and await loc.is_visible():
+                    await loc.click(timeout=1500)
+                    break
+            except Exception:
+                pass
+
+        for _ in range(10):
             if captured:
                 break
             await page.wait_for_timeout(1500)
 
-        # Also check any child frames for iframes or .m3u8 URLs
         if not captured:
             for frame in page.frames:
                 if ".m3u8" in frame.url.lower():
@@ -150,7 +165,7 @@ async def sniff_m3u8_from_embed(browser, embed_url: str, referer_url: str, timeo
 
 def verify_m3u8_stream(stream_info: dict) -> bool:
     """
-    Verify that the captured .m3u8 responds with HTTP 200 and looks like a valid HLS playlist.
+    Verify that the captured .m3u8 responds with HTTP 200 and contains valid HLS playlist tags.
     """
     if not stream_info or not stream_info.get("url"):
         return False
@@ -188,7 +203,7 @@ def parse_homepage_posts(home_html: str) -> list[dict]:
         if href in seen_urls:
             continue
         seen_urls.add(href)
-        title = (a_tag.get("title") or a_tag.get_text(" ", strip=True)).strip()
+        title = (a_tag.get("title") or a_tag.get("data-original-title") or a_tag.get_text(" ", strip=True)).strip()
         posts.append({"title": title, "url": href})
 
     return posts
@@ -207,6 +222,8 @@ async def main():
             if is_post_live(p_html, p["title"]):
                 live_posts.append({**p, "html": p_html})
                 print(f"[LIVE] {p['title']} -> {p['url']}")
+            else:
+                print(f"[SKIP/REPLAY] {p['title']}")
         except Exception as e:
             print(f"[WARN] Could not check post {p['url']}: {e}")
 
@@ -217,7 +234,10 @@ async def main():
     playlist_entries = []
 
     async with async_playwright() as p_pw:
-        browser = await p_pw.chromium.launch(headless=True)
+        browser = await p_pw.chromium.launch(
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage"],
+        )
         try:
             for lp in live_posts:
                 candidates = extract_candidate_links_from_post(lp["html"], lp["url"])
@@ -225,7 +245,6 @@ async def main():
 
                 picked_stream = None
                 for link in candidates:
-                    # If link is watch.php, load it first to see if it contains an iframe embed inside
                     sub_links = [link]
                     try:
                         sub_html = fetch_html(link, referer=lp["url"])
