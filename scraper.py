@@ -27,10 +27,6 @@ def fetch_html(url: str, referer: str | None = None) -> str:
 
 
 def is_post_live(html: str, title: str = "") -> bool:
-    """
-    Distinguish live stream pages ('Live Now!!!', 'Watch Live Streaming', 'Livestream 1/2/3',
-    'watch.php', 'sawlive') from replay/VoD pages ('Full Show' with TopHd / Dailymotion / OK Video).
-    """
     soup = BeautifulSoup(html, "html.parser")
     text_lower = soup.get_text(" ", strip=True).lower()
     html_lower = html.lower()
@@ -70,28 +66,28 @@ def is_post_live(html: str, title: str = "") -> bool:
     return False
 
 
-def extract_candidate_links_from_post(post_html: str, post_url: str) -> list[str]:
-    """
-    Extract watch.php / embed / iframe / player links from post HTML, scripts, or hidden textareas.
-    """
+def extract_stream_links_from_html(html: str, page_url: str) -> list[str]:
     found = []
-    soup = BeautifulSoup(post_html, "html.parser")
+    soup = BeautifulSoup(html, "html.parser")
 
-    for tag in soup.find_all(["a", "iframe"]):
+    for tag in soup.find_all(["a", "iframe", "source"]):
         for attr in ("href", "src", "data-src"):
             val = tag.get(attr)
             if val:
-                full_url = urljoin(post_url, val.strip())
-                if any(k in full_url.lower() for k in ("watch.php", "/embed/", "sawlive", "player")):
+                full_url = urljoin(page_url, val.strip())
+                low = full_url.lower()
+                if any(k in low for k in ("watch.php", "/embed/", "sawlive", "afiyukent", ".m3u8")):
                     found.append(full_url)
 
+    # Match URLs inside raw HTML, escaped slashes, or textareas
+    unescaped = html.replace("\\/", "/")
     raw_matches = re.findall(
-        r"""https?://[^\s"'<>()]+(?:watch\.php\?[^\s"'<>()]+|/embed/[^\s"'<>()]+)""",
-        post_html,
+        r"""https?://[^\s"'<>\\()]+(?:watch\.php[^\s"'<>\\()]*|/embed/[^\s"'<>\\()]*|\.m3u8[^\s"'<>\\()]*)""",
+        unescaped,
         flags=re.IGNORECASE,
     )
     for m in raw_matches:
-        found.append(m.strip())
+        found.append(m.strip().rstrip("&quot;"))
 
     unique = []
     seen = set()
@@ -102,10 +98,39 @@ def extract_candidate_links_from_post(post_html: str, post_url: str) -> list[str
     return unique
 
 
+async def render_post_and_get_links(browser, post_url: str) -> tuple[bool, list[str]]:
+    """
+    Load post page in headless browser so JS-injected #displayContent / buttons appear.
+    """
+    context = await browser.new_context(
+        user_agent=DEFAULT_HEADERS["User-Agent"],
+        ignore_https_errors=True,
+    )
+    page = await context.new_page()
+    links = []
+    live_flag = False
+    try:
+        await page.goto(post_url, referer=BASE_URL, wait_until="networkidle", timeout=25000)
+    except Exception:
+        try:
+            await page.goto(post_url, referer=BASE_URL, wait_until="domcontentloaded", timeout=25000)
+            await page.wait_for_timeout(3000)
+        except Exception as e:
+            print(f"[WARN] Post page load failed {post_url}: {e}")
+            await context.close()
+            return False, []
+
+    try:
+        rendered_html = await page.content()
+        live_flag = is_post_live(rendered_html, post_url)
+        links = extract_stream_links_from_html(rendered_html, post_url)
+    finally:
+        await context.close()
+
+    return live_flag, links
+
+
 async def sniff_m3u8_from_embed(browser, embed_url: str, referer_url: str, timeout_sec: int = 20):
-    """
-    Open an embed or watch page in background and capture .m3u8 URL + request headers.
-    """
     context = await browser.new_context(
         user_agent=DEFAULT_HEADERS["User-Agent"],
         ignore_https_errors=True,
@@ -118,19 +143,20 @@ async def sniff_m3u8_from_embed(browser, embed_url: str, referer_url: str, timeo
         req_url = req.url
         if ".m3u8" in req_url.lower():
             headers = req.headers
-            captured.append({
+            item = {
                 "url": req_url,
                 "referer": headers.get("referer") or referer_url,
                 "origin": headers.get("origin") or f"{urlparse(referer_url).scheme}://{urlparse(referer_url).netloc}",
                 "user_agent": headers.get("user-agent") or DEFAULT_HEADERS["User-Agent"],
-            })
+            }
+            captured.append(item)
+            print(f"[SNIFFED] {req_url} | Referer={item['referer']}")
 
     page.on("request", handle_request)
 
     try:
         await page.goto(embed_url, referer=referer_url, wait_until="domcontentloaded", timeout=timeout_sec * 1000)
 
-        # Try clicking play/close-ad buttons if present to trigger player loading
         for selector in ("button", ".jw-icon-display", ".vjs-big-play-button", "video"):
             try:
                 loc = page.locator(selector).first
@@ -164,9 +190,6 @@ async def sniff_m3u8_from_embed(browser, embed_url: str, referer_url: str, timeo
 
 
 def verify_m3u8_stream(stream_info: dict) -> bool:
-    """
-    Verify that the captured .m3u8 responds with HTTP 200 and contains valid HLS playlist tags.
-    """
     if not stream_info or not stream_info.get("url"):
         return False
 
@@ -180,12 +203,14 @@ def verify_m3u8_stream(stream_info: dict) -> bool:
     try:
         r = requests.get(stream_info["url"], headers=headers, timeout=12)
         if r.status_code != 200:
+            print(f"[VERIFY_FAIL] HTTP {r.status_code} for {stream_info['url']}")
             return False
         body = r.text.strip()
         if "#EXTM3U" in body or "#EXT-X-STREAM-INF" in body or "#EXTINF" in body:
             return True
-    except Exception:
-        return False
+        print(f"[VERIFY_FAIL] Non-HLS body for {stream_info['url']}: {body[:120]}")
+    except Exception as e:
+        print(f"[VERIFY_ERR] {e}")
 
     return False
 
@@ -215,19 +240,19 @@ async def main():
     posts = parse_homepage_posts(home_html)
     print(f"[INFO] Found {len(posts)} posts on homepage.")
 
-    live_posts = []
+    # Quick pre-filter with requests HTML, then confirm & extract rendered links in Playwright
+    candidate_posts = []
     for p in posts:
         try:
             p_html = fetch_html(p["url"], referer=BASE_URL)
             if is_post_live(p_html, p["title"]):
-                live_posts.append({**p, "html": p_html})
-                print(f"[LIVE] {p['title']} -> {p['url']}")
+                candidate_posts.append(p)
             else:
                 print(f"[SKIP/REPLAY] {p['title']}")
         except Exception as e:
             print(f"[WARN] Could not check post {p['url']}: {e}")
 
-    if not live_posts:
+    if not candidate_posts:
         print("[INFO] No live posts detected right now. Exiting without overwriting playlist.")
         return
 
@@ -239,16 +264,18 @@ async def main():
             args=["--no-sandbox", "--disable-dev-shm-usage"],
         )
         try:
-            for lp in live_posts:
-                candidates = extract_candidate_links_from_post(lp["html"], lp["url"])
-                print(f"[INFO] {lp['title']} -> {len(candidates)} candidate links")
+            for cp in candidate_posts:
+                is_live, links = await render_post_and_get_links(browser, cp["url"])
+                print(f"[POST] {cp['title']} | live={is_live} | links={len(links)}")
+                for lk in links:
+                    print(f"  [CANDIDATE] {lk}")
 
                 picked_stream = None
-                for link in candidates:
+                for link in links:
                     sub_links = [link]
                     try:
-                        sub_html = fetch_html(link, referer=lp["url"])
-                        nested = extract_candidate_links_from_post(sub_html, link)
+                        sub_html = fetch_html(link, referer=cp["url"])
+                        nested = extract_stream_links_from_html(sub_html, link)
                         if nested:
                             sub_links = nested + [link]
                     except Exception:
@@ -265,12 +292,12 @@ async def main():
 
                 if picked_stream:
                     playlist_entries.append({
-                        "title": lp["title"],
+                        "title": cp["title"],
                         "stream": picked_stream,
                     })
-                    print(f"[OK] Selected 1 working stream for: {lp['title']}")
+                    print(f"[OK] Selected 1 working stream for: {cp['title']}")
                 else:
-                    print(f"[MISS] No working .m3u8 found for: {lp['title']}")
+                    print(f"[MISS] No working .m3u8 found for: {cp['title']}")
         finally:
             await browser.close()
 
