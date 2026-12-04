@@ -2,7 +2,7 @@ name: Wrestling Live M3U Sniffer
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch: {}
 
 permissions:
