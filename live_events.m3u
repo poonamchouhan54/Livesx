@@ -1,20 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AZ – PSV s-1
-https://emb.tvp39.xyz/p2p/?id=271028
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AZ – PSV s-2
-https://emb.tvp39.xyz/p2p/?id=271192
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AZ – PSV s-3
-https://emb.tvp39.xyz/p2p/?id=271223
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AZ – PSV s-4
-https://emb.tvp39.xyz/p2p/?id=272067
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AZ – PSV s-5
-https://emb.tvp39.xyz/p2p/?id=272098
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AZ – PSV s-6
-https://emb.tvp39.xyz/p2p/?id=272099
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AZ – PSV s-7
-https://emb.apl37.xyz/player/live.php?id=197852&w=512&h=288
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AZ – PSV s-8
-https://emb.apl37.xyz/player/live.php?id=268590&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Faroe Islands (W) – Ukraine (W) s-1
 https://emb.tvp39.xyz/p2p/?id=270954
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-1
@@ -30,9 +14,9 @@ https://emb.tvp39.xyz/p2p/?id=272416
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-6
 https://emb.tvp39.xyz/p2p/?id=272428
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-7
-https://emb.apl37.xyz/player/live.php?id=209026&w=512&h=288
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-8
 https://emb.apl37.xyz/player/live.php?id=210723&w=512&h=288
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-8
+https://emb.apl37.xyz/player/live.php?id=209026&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-9
 https://emb.tvp39.xyz/p2p/?id=270633
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-10
@@ -66,7 +50,7 @@ https://emb.tvp39.xyz/p2p/?id=272415
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-24
 https://emb.apl37.xyz/player/live.php?id=247870&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-25
-https://emb.apl37.xyz/player/live.php?id=261876&w=512&h=288
+https://emb.apl37.xyz/player/live.php?id=253247&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-26
 https://emb.apl37.xyz/player/live.php?id=237230&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-27
@@ -75,6 +59,8 @@ https://emb.apl37.xyz/player/live.php?id=242757&w=512&h=288
 https://emb.apl37.xyz/player/live.php?id=247912&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-29
 https://emb.apl37.xyz/player/live.php?id=258018&w=512&h=288
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Napoli – Lecce s-30
+https://emb.apl37.xyz/player/live.php?id=261876&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Strasbourg – Lorient s-1
 https://emb.tvp39.xyz/p2p/?id=271767
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Strasbourg – Lorient s-2
@@ -88,9 +74,9 @@ https://emb.apl37.xyz/player/live.php?id=267021&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AS Monaco – Angers s-1
 https://emb.apl37.xyz/player/live.php?id=211055&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AS Monaco – Angers s-2
-https://emb.tvp39.xyz/p2p/?id=268645
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AS Monaco – Angers s-3
 https://emb.tvp39.xyz/p2p/?id=270757
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AS Monaco – Angers s-3
+https://emb.tvp39.xyz/p2p/?id=268645
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AS Monaco – Angers s-4
 https://emb.tvp39.xyz/p2p/?id=268800
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AS Monaco – Angers s-5
@@ -98,12 +84,16 @@ https://emb.tvp39.xyz/p2p/?id=271165
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AS Monaco – Angers s-6
 https://emb.tvp39.xyz/p2p/?id=271217
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AS Monaco – Angers s-7
+https://emb.apl37.xyz/player/live.php?id=197685&w=512&h=288
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AS Monaco – Angers s-8
 https://emb.apl37.xyz/player/live.php?id=261890&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Lens – Le Havre s-1
 https://emb.tvp39.xyz/p2p/?id=268642
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Lens – Le Havre s-2
-https://emb.tvp39.xyz/p2p/?id=271385
+https://emb.tvp39.xyz/p2p/?id=270231
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Lens – Le Havre s-3
+https://emb.tvp39.xyz/p2p/?id=271385
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Lens – Le Havre s-4
 https://emb.apl37.xyz/player/live.php?id=267003&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Simulcast s-1
 https://emb.tvp39.xyz/p2p/?id=268798
@@ -179,6 +169,8 @@ https://emb.apl37.xyz/player/live.php?id=260254&w=512&h=288
 https://emb.apl37.xyz/player/live.php?id=260255&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Brentford – Manchester City s-35
 https://emb.apl37.xyz/player/live.php?id=261888&w=512&h=288
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Pittsburgh – New Jersey s-1
+https://emb.tvp39.xyz/p2p/?id=271910
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Barrow – Kidderminster s-1
 https://emb.tvp39.xyz/p2p/?id=269484
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Barrow – Kidderminster s-2
@@ -277,18 +269,6 @@ https://emb.tvp39.xyz/p2p/?id=271868
 https://emb.apl37.xyz/player/live.php?id=210030&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/wdf.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",World Championships s-1
 https://emb.tvp39.xyz/p2p/?id=271845
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",ZSC Lions – Langnau s-1
-https://emb.tvp39.xyz/p2p/?id=271612
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Berne – Davos s-1
-https://emb.tvp39.xyz/p2p/?id=270664
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Berne – Davos s-2
-https://emb.tvp39.xyz/p2p/?id=271031
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Berne – Davos s-3
-https://tvp37.xyz/270664
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Berne – Davos s-4
-https://tvp37.xyz/271031
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Ambri Piotta – Rapperswil-Jona s-1
-https://tvp37.xyz/270806
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",UK Championship s-1
 https://emb.tvp39.xyz/p2p/?id=268837
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",UK Championship s-2
@@ -335,29 +315,31 @@ https://emb.tvp39.xyz/p2p/?id=271224
 https://emb.tvp39.xyz/p2p/?id=268142
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",RAAL La Louviere – Standard Liege s-1
 https://emb.tvp39.xyz/p2p/?id=272229
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Pittsburgh – New Jersey s-1
-https://emb.tvp39.xyz/p2p/?id=271910
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Section Paloise – Stade Francais s-1
 https://emb.tvp39.xyz/p2p/?id=269530
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-1
-https://emb.apl37.xyz/player/live.php?id=233007&w=512&h=288
+https://emb.tvp39.xyz/p2p/?id=270016
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-2
-https://emb.apl37.xyz/player/live.php?id=271651&w=512&h=288
+https://emb.apl37.xyz/player/live.php?id=233007&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-3
-https://emb.tvp39.xyz/p2p/?id=270765
+https://emb.apl37.xyz/player/live.php?id=271651&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-4
-https://emb.tvp39.xyz/p2p/?id=268674
+https://emb.tvp39.xyz/p2p/?id=269831
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-5
-https://emb.tvp39.xyz/p2p/?id=270977
+https://emb.tvp39.xyz/p2p/?id=268674
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-6
-https://emb.tvp39.xyz/p2p/?id=271016
+https://emb.tvp39.xyz/p2p/?id=270765
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-7
-https://emb.apl37.xyz/player/live.php?id=237242&w=512&h=288
+https://emb.tvp39.xyz/p2p/?id=270977
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-8
-https://emb.apl37.xyz/player/live.php?id=237362&w=512&h=288
+https://emb.tvp39.xyz/p2p/?id=271016
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-9
-https://emb.apl37.xyz/player/live.php?id=242307&w=512&h=288
+https://emb.apl37.xyz/player/live.php?id=237242&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-10
+https://emb.apl37.xyz/player/live.php?id=237362&w=512&h=288
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-11
+https://emb.apl37.xyz/player/live.php?id=242307&w=512&h=288
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Israel Adesanya – Roman Kopylov s-12
 https://emb.apl37.xyz/player/live.php?id=242328&w=512&h=288
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",France (W) – Morocco (W) s-1
 https://emb.tvp39.xyz/p2p/?id=268577
