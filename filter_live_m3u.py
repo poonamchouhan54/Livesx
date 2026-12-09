@@ -77,10 +77,10 @@ def check_url_live(stream_url: str) -> bool:
         return False
 
 
-def build_clean_playlist(m3u_text: str) -> str:
+def build_clean_playlist(m3u_text: str) -> tuple[str, int, int]:
     entries = parse_m3u(m3u_text)
     if not entries:
-        return "#EXTM3U\n"
+        return "#EXTM3U\n", 0, 0
 
     live_map: dict[int, bool] = {}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
@@ -97,6 +97,7 @@ def build_clean_playlist(m3u_text: str) -> str:
 
     seen_titles: set[str] = set()
     out_lines: list[str] = ["#EXTM3U"]
+    kept_count = 0
 
     for idx, item in enumerate(entries):
         if not live_map.get(idx):
@@ -109,16 +110,17 @@ def build_clean_playlist(m3u_text: str) -> str:
         seen_titles.add(title_key)
         out_lines.append(f"{item['meta']},{item['clean_title']}")
         out_lines.append(item["url"])
+        kept_count += 1
 
-    return "\n".join(out_lines) + "\n"
+    return "\n".join(out_lines) + "\n", len(entries), kept_count
 
 
 def main() -> None:
     resp = requests.get(SOURCE_M3U_URL, timeout=25)
     resp.raise_for_status()
-    clean_m3u = build_clean_playlist(resp.text)
+    clean_m3u, total_entries, kept_count = build_clean_playlist(resp.text)
     OUTPUT_FILE.write_text(clean_m3u, encoding="utf-8")
-    print(f"Saved clean playlist to {OUTPUT_FILE}")
+    print(f"Checked {total_entries} entries -> Saved {kept_count} LIVE channels to {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
