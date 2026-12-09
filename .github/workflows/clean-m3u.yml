@@ -1,0 +1,43 @@
+name: Clean Combined Events M3U
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Generate clean combined playlist
+        env:
+          SOURCE_M3U_URL: "https://raw.githubusercontent.com/poonamchouhan54/Livesx/refs/heads/main/combined_events.m3u"
+          CHECKER_WORKER_URL: "https://checking-recipe-59e3.prtstream.workers.dev/"
+          STREAM_REFERER: "https://tvope.com/"
+          STREAM_ORIGIN: "https://tvope.com"
+          OUTPUT_FILE: "combined_events_clean.m3u"
+        run: python filter_live_m3u.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add combined_events_clean.m3u
+          if ! git diff --staged --quiet; then
+            git commit -m "Update combined_events_clean.m3u"
+            git push
+          fi
