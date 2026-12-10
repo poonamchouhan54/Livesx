@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://watchwrestling.re/"
+GROUP_TITLE = "✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -14,12 +15,9 @@ USER_AGENT = (
 M3U8_REGEX = re.compile(r"""https?://[^\s"'<>\\]+\.m3u8(?:\?[^\s"'<>\\]*)?""", re.IGNORECASE)
 
 
-def is_junk_m3u8(url: str) -> bool:
-    low = (url or "").lower()
-    # Jo placeholder/dvr URLs bina token ke aate hain unhe skip karein
-    if "multiupnow.com/dvr/" in low and "md5=" not in low:
-        return True
-    return False
+def is_dailymotion_m3u8(url: str) -> bool:
+    low = (url or "").strip().lower()
+    return ".m3u8" in low and "dailymotion" in low
 
 
 def fetch_html(url: str, referer: str = BASE_URL) -> str:
@@ -72,7 +70,7 @@ def get_homepage_posts(home_html: str) -> list[dict]:
 def attach_m3u8_listeners(target_page, found_m3u8: set) -> None:
     def record_url(u: str):
         clean = (u or "").strip()
-        if ".m3u8" in clean.lower() and not is_junk_m3u8(clean):
+        if is_dailymotion_m3u8(clean):
             found_m3u8.add(clean)
 
     target_page.on("request", lambda req: record_url(req.url))
@@ -80,7 +78,6 @@ def attach_m3u8_listeners(target_page, found_m3u8: set) -> None:
 
 
 def click_player_controls(scope) -> None:
-    """Continue / play / video overlay buttons click karke real stream trigger karta hai."""
     selectors = [
         "text=/continue/i",
         "text=/play/i",
@@ -106,7 +103,6 @@ def inspect_target_page(target_page, found_m3u8: set) -> None:
         for frame in target_page.frames:
             click_player_controls(frame)
 
-        # Real tokenized .m3u8 request generate hone ka wait
         target_page.wait_for_timeout(8000)
 
         for frame in target_page.frames:
@@ -114,7 +110,7 @@ def inspect_target_page(target_page, found_m3u8: set) -> None:
                 html = frame.content()
                 for match in M3U8_REGEX.findall(html):
                     clean = match.replace("\\/", "/").strip().rstrip("'\",;)")
-                    if clean.startswith(("http://", "https://")) and not is_junk_m3u8(clean):
+                    if clean.startswith(("http://", "https://")) and is_dailymotion_m3u8(clean):
                         found_m3u8.add(clean)
             except Exception:
                 pass
@@ -146,11 +142,11 @@ def extract_from_post_clicks(browser, post: dict, final_img: str) -> list[dict]:
                 attach_m3u8_listeners(popup, found_m3u8)
                 popup.wait_for_load_state("domcontentloaded", timeout=15000)
                 inspect_target_page(popup, found_m3u8)
-                print(f"    [{label}] popup -> {popup.url} | m3u8={len(found_m3u8)}")
+                print(f"    [{label}] popup -> {popup.url} | dm_m3u8={len(found_m3u8)}")
             except Exception:
                 attach_m3u8_listeners(page, found_m3u8)
                 inspect_target_page(page, found_m3u8)
-                print(f"    [{label}] same-page -> {page.url} | m3u8={len(found_m3u8)}")
+                print(f"    [{label}] same-page -> {page.url} | dm_m3u8={len(found_m3u8)}")
             finally:
                 if popup and not popup.is_closed():
                     try:
@@ -180,9 +176,10 @@ def build_m3u_content(items: list[dict]) -> str:
         safe_title = item["title"].replace(",", " ")
         safe_label = item["label"].replace(",", " ")
         logo = item["img"].replace('"', "")
+        group = GROUP_TITLE.replace('"', "")
         display_name = f"{safe_title} [{safe_label}]"
         lines.append(
-            f'#EXTINF:-1 tvg-id="wrestling-{idx}" tvg-logo="{logo}" group-title="WatchWrestling Live",{display_name}'
+            f'#EXTINF:-1 tvg-id="wrestling-{idx}" tvg-logo="{logo}" group-title="{group}",{display_name}'
         )
         lines.append(item["m3u8"])
     return "\n".join(lines) + "\n"
@@ -230,7 +227,7 @@ def main() -> None:
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(build_m3u_content(live_data))
 
-    print(f"Saved {len(live_data)} items to {output_path}")
+    print(f"Saved {len(live_data)} Dailymotion items to {output_path}")
 
 
 if __name__ == "__main__":
