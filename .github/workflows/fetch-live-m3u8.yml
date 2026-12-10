@@ -1,13 +1,13 @@
 name: Fetch Live M3U8 Streams
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
+  repository_dispatch:
+    types: [run-extractor]
   workflow_dispatch:
 
 concurrency:
   group: fetch-live-m3u8
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -40,7 +40,13 @@ jobs:
           git add output/live_streams.m3u
           if ! git diff --staged --quiet; then
             git commit -m "chore: update live_streams.m3u"
-            git pull --rebase origin main
+            git pull --rebase origin main || {
+              git rebase --abort || true
+              git fetch origin main
+              git checkout --theirs output/live_streams.m3u || true
+              git add output/live_streams.m3u
+              git rebase --continue || true
+            }
             git push origin main
           else
             echo "No changes to live_streams.m3u"
