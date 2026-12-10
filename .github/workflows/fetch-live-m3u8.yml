@@ -1,8 +1,6 @@
 name: Fetch Live M3U8 Streams
 
 on:
-  repository_dispatch:
-    types: [run-extractor]
   workflow_dispatch:
 
 concurrency:
