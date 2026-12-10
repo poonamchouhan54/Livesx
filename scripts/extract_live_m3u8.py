@@ -11,7 +11,15 @@ USER_AGENT = (
     "AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/124.0.0.0 Safari/537.36"
 )
-M3U8_REGEX = re.compile(r"""https?://[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*""", re.IGNORECASE)
+M3U8_REGEX = re.compile(r"""https?://[^\s"'<>\\]+\.m3u8(?:\?[^\s"'<>\\]*)?""", re.IGNORECASE)
+
+
+def is_junk_m3u8(url: str) -> bool:
+    low = (url or "").lower()
+    # Jo placeholder/dvr URLs bina token ke aate hain unhe skip karein
+    if "multiupnow.com/dvr/" in low and "md5=" not in low:
+        return True
+    return False
 
 
 def fetch_html(url: str, referer: str = BASE_URL) -> str:
@@ -62,35 +70,52 @@ def get_homepage_posts(home_html: str) -> list[dict]:
 
 
 def attach_m3u8_listeners(target_page, found_m3u8: set) -> None:
-    def on_request(req):
-        if ".m3u8" in req.url.lower():
-            found_m3u8.add(req.url.strip())
+    def record_url(u: str):
+        clean = (u or "").strip()
+        if ".m3u8" in clean.lower() and not is_junk_m3u8(clean):
+            found_m3u8.add(clean)
 
-    def on_response(res):
-        if ".m3u8" in res.url.lower():
-            found_m3u8.add(res.url.strip())
+    target_page.on("request", lambda req: record_url(req.url))
+    target_page.on("response", lambda res: record_url(res.url))
 
-    target_page.on("request", on_request)
-    target_page.on("response", on_response)
+
+def click_player_controls(scope) -> None:
+    """Continue / play / video overlay buttons click karke real stream trigger karta hai."""
+    selectors = [
+        "text=/continue/i",
+        "text=/play/i",
+        ".jw-icon-display",
+        ".vjs-big-play-button",
+        "button",
+        "video",
+    ]
+    for sel in selectors:
+        try:
+            loc = scope.locator(sel).first
+            if loc.is_visible(timeout=400):
+                loc.click(timeout=1000, force=True)
+        except Exception:
+            pass
 
 
 def inspect_target_page(target_page, found_m3u8: set) -> None:
     try:
+        target_page.wait_for_timeout(6000)
+        click_player_controls(target_page)
+
+        for frame in target_page.frames:
+            click_player_controls(frame)
+
+        # Real tokenized .m3u8 request generate hone ka wait
         target_page.wait_for_timeout(8000)
-        for selector in ["button", ".jw-icon-display", ".vjs-big-play-button", "video"]:
-            try:
-                loc = target_page.locator(selector).first
-                if loc.is_visible(timeout=500):
-                    loc.click(timeout=1000, force=True)
-            except Exception:
-                pass
-        target_page.wait_for_timeout(5000)
 
         for frame in target_page.frames:
             try:
                 html = frame.content()
                 for match in M3U8_REGEX.findall(html):
-                    found_m3u8.add(match.replace("\\/", "/").strip())
+                    clean = match.replace("\\/", "/").strip().rstrip("'\",;)")
+                    if clean.startswith(("http://", "https://")) and not is_junk_m3u8(clean):
+                        found_m3u8.add(clean)
             except Exception:
                 pass
     except Exception as exc:
