@@ -5,6 +5,10 @@ on:
     - cron: "*/30 * * * *"
   workflow_dispatch:
 
+concurrency:
+  group: fetch-live-m3u8
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -36,7 +40,8 @@ jobs:
           git add output/live_streams.m3u
           if ! git diff --staged --quiet; then
             git commit -m "chore: update live_streams.m3u"
-            git push
+            git pull --rebase origin main
+            git push origin main
           else
             echo "No changes to live_streams.m3u"
           fi
