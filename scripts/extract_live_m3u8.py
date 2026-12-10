@@ -1,4 +1,3 @@
-import base64
 import json
 import os
 import re
@@ -14,14 +13,6 @@ USER_AGENT = (
     "Chrome/124.0.0.0 Safari/537.36"
 )
 M3U8_REGEX = re.compile(r"""https?://[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*""", re.IGNORECASE)
-
-
-def decode_triple_base64(value: str) -> str:
-    data = value.strip()
-    for _ in range(3):
-        padded = data + "=" * ((4 - len(data) % 4) % 4)
-        data = base64.b64decode(padded).decode("utf-8", errors="ignore").strip()
-    return data
 
 
 def fetch_html(url: str, referer: str = BASE_URL) -> str:
@@ -65,16 +56,7 @@ def get_homepage_posts(home_html: str) -> list[dict]:
     return posts
 
 
-def sniff_m3u8_with_browser(browser, embed_url: str, post_url: str) -> list[str]:
-    """Asli Chromium browser mein embed kholkar network traffic aur DOM se .m3u8 pakadta hai."""
-    found_m3u8 = set()
-    context = browser.new_context(
-        user_agent=USER_AGENT,
-        extra_http_headers={"Referer": post_url},
-    )
-    page = context.new_page()
-
-    # Har network request aur response mein .m3u8 monitor karein
+def attach_m3u8_listeners(target_page, found_m3u8: set) -> None:
     def on_request(req):
         if ".m3u8" in req.url.lower():
             found_m3u8.add(req.url)
@@ -83,41 +65,83 @@ def sniff_m3u8_with_browser(browser, embed_url: str, post_url: str) -> list[str]
         if ".m3u8" in res.url.lower():
             found_m3u8.add(res.url)
 
-    page.on("request", on_request)
-    page.on("response", on_response)
+    target_page.on("request", on_request)
+    target_page.on("response", on_response)
 
+
+def inspect_target_page(target_page, found_m3u8: set) -> None:
     try:
-        page.goto(embed_url, referer=post_url, wait_until="domcontentloaded", timeout=25000)
-        # JS redirects aur player load hone ke liye wait
-        page.wait_for_timeout(8000)
-
-        # Agar koi play button / overlay ho to click try karein
+        target_page.wait_for_timeout(8000)
         for selector in ["button", ".jw-icon-display", ".vjs-big-play-button", "video"]:
             try:
-                loc = page.locator(selector).first
+                loc = target_page.locator(selector).first
                 if loc.is_visible(timeout=500):
                     loc.click(timeout=1000, force=True)
             except Exception:
                 pass
+        target_page.wait_for_timeout(5000)
 
-        page.wait_for_timeout(5000)
-
-        # Main page aur sabhi frames ke HTML mein bhi .m3u8 regex check karein
-        for frame in page.frames:
+        for frame in target_page.frames:
             try:
                 html = frame.content()
                 for match in M3U8_REGEX.findall(html):
                     found_m3u8.add(match.replace("\\/", "/").strip())
             except Exception:
                 pass
-
-        print(f"    [Browser] {embed_url} -> final: {page.url} | m3u8 count: {len(found_m3u8)}")
     except Exception as exc:
-        print(f"    [Browser WARN] {embed_url}: {exc}")
+        print(f"      [Inspect WARN] {exc}")
+
+
+def extract_from_post_clicks(browser, post: dict, final_img: str) -> list[dict]:
+    results = []
+    context = browser.new_context(user_agent=USER_AGENT)
+    page = context.new_page()
+
+    try:
+        page.goto(post["url"], wait_until="domcontentloaded", timeout=25000)
+        btn_count = page.locator("a[data-src]").count()
+        print(f"  [Buttons found] {btn_count}")
+
+        for idx in range(btn_count):
+            found_m3u8 = set()
+            btn = page.locator("a[data-src]").nth(idx)
+            label = (btn.inner_text() or f"Button {idx + 1}").strip()
+
+            popup = None
+            try:
+                with context.expect_page(timeout=8000) as popup_info:
+                    btn.scroll_into_view_if_needed()
+                    btn.click(force=True)
+                popup = popup_info.value
+                attach_m3u8_listeners(popup, found_m3u8)
+                popup.wait_for_load_state("domcontentloaded", timeout=15000)
+                inspect_target_page(popup, found_m3u8)
+                print(f"    [{label}] popup -> {popup.url} | m3u8={len(found_m3u8)}")
+            except Exception:
+                # Agar naya popup/tab nahi khula to current page ke frames/requests check karein
+                attach_m3u8_listeners(page, found_m3u8)
+                inspect_target_page(page, found_m3u8)
+                print(f"    [{label}] same-page -> {page.url} | m3u8={len(found_m3u8)}")
+            finally:
+                if popup and not popup.is_closed():
+                    try:
+                        popup.close()
+                    except Exception:
+                        pass
+
+            for m3u8_url in sorted(found_m3u8):
+                results.append({
+                    "title": post["title"],
+                    "img": final_img,
+                    "m3u8": m3u8_url,
+                })
+
+    except Exception as exc:
+        print(f"  [Post Click WARN] {post['url']}: {exc}")
     finally:
         context.close()
 
-    return sorted(found_m3u8)
+    return results
 
 
 def main() -> None:
@@ -152,30 +176,12 @@ def main() -> None:
             if thumb_img and thumb_img.get("src"):
                 final_img = urljoin(BASE_URL, thumb_img.get("src").strip())
 
-            seen_embeds = set()
-            for btn in soup.select("a[data-src]"):
-                raw_src = (btn.get("data-src") or "").strip()
-                if not raw_src:
-                    continue
-                try:
-                    embed_url = decode_triple_base64(raw_src)
-                except Exception:
-                    continue
-
-                if not embed_url.startswith(("http://", "https://")) or embed_url in seen_embeds:
-                    continue
-                seen_embeds.add(embed_url)
-
-                m3u8_links = sniff_m3u8_with_browser(browser, embed_url, post["url"])
-                for m3u8_url in m3u8_links:
-                    key = (post["title"], m3u8_url)
-                    if key not in seen_entries:
-                        seen_entries.add(key)
-                        live_data.append({
-                            "title": post["title"],
-                            "img": final_img,
-                            "m3u8": m3u8_url,
-                        })
+            items = extract_from_post_clicks(browser, post, final_img)
+            for item in items:
+                key = (item["title"], item["m3u8"])
+                if key not in seen_entries:
+                    seen_entries.add(key)
+                    live_data.append(item)
 
         browser.close()
 
