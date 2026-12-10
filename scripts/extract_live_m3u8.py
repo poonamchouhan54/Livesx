@@ -1,4 +1,3 @@
-import json
 import os
 import re
 from urllib.parse import urljoin
@@ -30,6 +29,16 @@ def is_live_post(post_html: str) -> bool:
     return ("live stream source" in lower) and ("data-src=" in lower)
 
 
+def pick_clean_image(img_el) -> str:
+    if not img_el:
+        return ""
+    for attr in ("data-src", "data-lazy-src", "data-original", "src"):
+        val = (img_el.get(attr) or "").strip()
+        if val and not val.startswith("data:"):
+            return urljoin(BASE_URL, val)
+    return ""
+
+
 def get_homepage_posts(home_html: str) -> list[dict]:
     soup = BeautifulSoup(home_html, "html.parser")
     posts = []
@@ -45,11 +54,7 @@ def get_homepage_posts(home_html: str) -> list[dict]:
         seen.add(post_url)
 
         title = link_el.get_text(strip=True)
-        img_el = item.select_one(".thumb img")
-        img_url = ""
-        if img_el:
-            raw_img = img_el.get("src") or img_el.get("data-src") or ""
-            img_url = urljoin(BASE_URL, raw_img.strip())
+        img_url = pick_clean_image(item.select_one(".thumb img"))
 
         posts.append({"title": title, "url": post_url, "img": img_url})
 
@@ -59,11 +64,11 @@ def get_homepage_posts(home_html: str) -> list[dict]:
 def attach_m3u8_listeners(target_page, found_m3u8: set) -> None:
     def on_request(req):
         if ".m3u8" in req.url.lower():
-            found_m3u8.add(req.url)
+            found_m3u8.add(req.url.strip())
 
     def on_response(res):
         if ".m3u8" in res.url.lower():
-            found_m3u8.add(res.url)
+            found_m3u8.add(res.url.strip())
 
     target_page.on("request", on_request)
     target_page.on("response", on_response)
@@ -105,7 +110,7 @@ def extract_from_post_clicks(browser, post: dict, final_img: str) -> list[dict]:
         for idx in range(btn_count):
             found_m3u8 = set()
             btn = page.locator("a[data-src]").nth(idx)
-            label = (btn.inner_text() or f"Button {idx + 1}").strip()
+            label = (btn.inner_text() or f"Stream {idx + 1}").strip()
 
             popup = None
             try:
@@ -118,7 +123,6 @@ def extract_from_post_clicks(browser, post: dict, final_img: str) -> list[dict]:
                 inspect_target_page(popup, found_m3u8)
                 print(f"    [{label}] popup -> {popup.url} | m3u8={len(found_m3u8)}")
             except Exception:
-                # Agar naya popup/tab nahi khula to current page ke frames/requests check karein
                 attach_m3u8_listeners(page, found_m3u8)
                 inspect_target_page(page, found_m3u8)
                 print(f"    [{label}] same-page -> {page.url} | m3u8={len(found_m3u8)}")
@@ -132,6 +136,7 @@ def extract_from_post_clicks(browser, post: dict, final_img: str) -> list[dict]:
             for m3u8_url in sorted(found_m3u8):
                 results.append({
                     "title": post["title"],
+                    "label": label,
                     "img": final_img,
                     "m3u8": m3u8_url,
                 })
@@ -142,6 +147,20 @@ def extract_from_post_clicks(browser, post: dict, final_img: str) -> list[dict]:
         context.close()
 
     return results
+
+
+def build_m3u_content(items: list[dict]) -> str:
+    lines = ["#EXTM3U"]
+    for idx, item in enumerate(items, start=1):
+        safe_title = item["title"].replace(",", " ")
+        safe_label = item["label"].replace(",", " ")
+        logo = item["img"].replace('"', "")
+        display_name = f"{safe_title} [{safe_label}]"
+        lines.append(
+            f'#EXTINF:-1 tvg-id="wrestling-{idx}" tvg-logo="{logo}" group-title="WatchWrestling Live",{display_name}'
+        )
+        lines.append(item["m3u8"])
+    return "\n".join(lines) + "\n"
 
 
 def main() -> None:
@@ -171,10 +190,7 @@ def main() -> None:
 
             print(f"[LIVE POST] {post['title']} -> {post['url']}")
             soup = BeautifulSoup(post_html, "html.parser")
-            thumb_img = soup.select_one("#thumb img")
-            final_img = post["img"]
-            if thumb_img and thumb_img.get("src"):
-                final_img = urljoin(BASE_URL, thumb_img.get("src").strip())
+            final_img = pick_clean_image(soup.select_one("#thumb img")) or post["img"]
 
             items = extract_from_post_clicks(browser, post, final_img)
             for item in items:
@@ -185,9 +201,9 @@ def main() -> None:
 
         browser.close()
 
-    output_path = os.path.join("output", "live_streams.json")
+    output_path = os.path.join("output", "live_streams.m3u")
     with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(live_data, f, indent=2, ensure_ascii=False)
+        f.write(build_m3u_content(live_data))
 
     print(f"Saved {len(live_data)} items to {output_path}")
 
