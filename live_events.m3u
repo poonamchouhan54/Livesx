@@ -1,10 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Willem II – Den Haag s-1
-https://emb.tvp76.xyz/p2p/?id=272061
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Willem II – Den Haag s-2
-https://emb.apl55.xyz/player/live.php?id=145019&w=512&h=288
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Willem II – Den Haag s-3
-https://emb.apl55.xyz/player/live.php?id=197851&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Groningen – Feyenoord s-1
 https://emb.apl55.xyz/player/live.php?id=197852&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nl.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Groningen – Feyenoord s-2
@@ -249,6 +243,8 @@ https://emb.tvp76.xyz/p2p/?id=271848
 https://emb.tvp76.xyz/p2p/?id=271849
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Lincoln City – Norwich City s-3
 https://emb.tvp76.xyz/p2p/?id=271850
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Wetzlar – Flensburg s-1
+https://emb.tvp76.xyz/p2p/?id=271390
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Mainz 05 – Freiburg s-1
 https://emb.tvp76.xyz/p2p/?id=268960
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Mainz 05 – Freiburg s-2
@@ -303,6 +299,8 @@ https://emb.tvp76.xyz/p2p/?id=272064
 https://emb.apl55.xyz/player/live.php?id=237141&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/es.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Deportivo – Athletic Bilbao s-15
 https://emb.apl55.xyz/player/live.php?id=242325&w=512&h=288
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/pt.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Casa Pia – Nacional s-1
+https://emb.tvp76.xyz/p2p/?id=270509
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Pro Tour, Itapema s-1
 https://emb.tvp76.xyz/p2p/?id=268676
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",World Championships s-1
@@ -335,36 +333,6 @@ https://emb.tvp76.xyz/p2p/?id=268675
 https://emb.tvp76.xyz/p2p/?id=271206
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",CSKA 1948 – Botev Vratsa s-3
 https://emb.apl55.xyz/player/live.php?id=268371&w=512&h=288
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Ingolstadt – Grizzlys Wolfsburg s-1
-https://emb.tvp76.xyz/p2p/?id=271183
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",RB Salzburg – WAC s-1
-https://emb.tvp76.xyz/p2p/?id=269039
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",RB Salzburg – WAC s-2
-https://emb.tvp76.xyz/p2p/?id=270120
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",RB Salzburg – WAC s-3
-https://emb.tvp76.xyz/p2p/?id=270121
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",RB Salzburg – WAC s-4
-https://emb.tvp76.xyz/p2p/?id=272446
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Grazer AK – Sturm s-1
-https://emb.tvp76.xyz/p2p/?id=270118
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Grazer AK – Sturm s-2
-https://emb.tvp76.xyz/p2p/?id=270119
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Grazer AK – Sturm s-3
-https://emb.tvp76.xyz/p2p/?id=270253
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Grazer AK – Sturm s-4
-https://emb.tvp76.xyz/p2p/?id=272447
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Grazer AK – Sturm s-5
-https://emb.apl55.xyz/player/live.php?id=203406&w=512&h=288
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Simulcast s-1
-https://emb.tvp76.xyz/p2p/?id=270118
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Simulcast s-2
-https://emb.tvp76.xyz/p2p/?id=270253
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Ipswich (W) – Southampton (W) s-1
-https://emb.tvp76.xyz/p2p/?id=269484
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Afumati – Bihor Oradea s-1
-https://emb.tvp76.xyz/p2p/?id=271169
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/it.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Novara – Union Brescia s-1
-https://emb.tvp76.xyz/p2p/?id=271199
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Cracovia – Lech Poznan s-1
 https://emb.tvp76.xyz/p2p/?id=271389
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Cracovia – Lech Poznan s-2
@@ -381,8 +349,6 @@ https://emb.tvp76.xyz/p2p/?id=271476
 https://emb.tvp76.xyz/p2p/?id=272336
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/pt.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",AVS – Portimonense s-1
 https://emb.tvp76.xyz/p2p/?id=269895
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Wetzlar – Flensburg s-1
-https://emb.tvp76.xyz/p2p/?id=271390
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/cy.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Anorthosis – AEL Limassol s-1
 https://emb.tvp76.xyz/p2p/?id=271869
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/cy.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Anorthosis – AEL Limassol s-2
@@ -395,8 +361,6 @@ https://emb.tvp76.xyz/p2p/?id=271222
 https://emb.tvp76.xyz/p2p/?id=269410
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/plusliga.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Slepsk Suwalki – Resovia Rzeszow s-2
 https://emb.tvp76.xyz/p2p/?id=271209
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",World Cup, Glasgow s-1
-https://emb.tvp76.xyz/p2p/?id=271017
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/tt.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",German Championship s-1
 https://emb.tvp76.xyz/p2p/?id=271031
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/in.webp" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Churchill Brothers – Goa s-1
@@ -491,3 +455,15 @@ https://emb.tvp76.xyz/p2p/?id=270950
 https://emb.tvp76.xyz/p2p/?id=268996
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Bordeaux Begles – Stormers s-4
 https://emb.tvp76.xyz/p2p/?id=272421
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Sion – Basel s-1
+https://emb.tvp76.xyz/p2p/?id=271218
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Ingolstadt – Fortuna Cologne s-1
+https://emb.tvp76.xyz/p2p/?id=272277
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Straubing Tigers – Schwenninger s-1
+https://emb.tvp76.xyz/p2p/?id=269768
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Loeven Frankfurt – RB Munich s-1
+https://emb.tvp76.xyz/p2p/?id=271184
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Adler Mannheim – Nuernberg s-1
+https://emb.tvp76.xyz/p2p/?id=272249
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Gold Cup, Rio de Janeiro s-1
+https://emb.tvp76.xyz/p2p/?id=272012
