@@ -1,41 +1,45 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="wrestling_1" group-title="Wrestling Live",Permalink to WWE Smackdown 12/11/26 – 11th December 2026
+#EXTINF:-1 tvg-id="wrestling_1" group-title="Wrestling Live",Permalink to UFC 335: Oliveira vs. Lopes PPV Pay Per View 12/12/26 – 12th December 2026
+#EXTVLCOPT:http-referrer=https://fastvid.xyz/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
+https://vidsports.me/media/2026/12/13/aZ6PcFGYKcUmx/480/480_playlist.m3u8
+#EXTINF:-1 tvg-id="wrestling_2" group-title="Wrestling Live",Permalink to WWE NxT Tables Ladders & Chairs 2026 12/12/26 – 12th December 2026
+#EXTVLCOPT:http-referrer=https://fastvid.xyz/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
+https://vidsports.me/media/2026/12/13/larYkyMb27tU6/480/480_playlist.m3u8
+#EXTINF:-1 tvg-id="wrestling_3" group-title="Wrestling Live",Permalink to WWE Wrestlepalooza 2026 PPV 12/12/26 – 12th December 2026
+#EXTVLCOPT:http-referrer=https://fastvid.xyz/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
+https://vidsports.me/media/2026/12/13/3JAXhtP2bWpux/480/480_playlist.m3u8
+#EXTINF:-1 tvg-id="wrestling_4" group-title="Wrestling Live",Permalink to Tyson Fury vs Anthony Joshua 12/11/26 – 11th December 2026
+#EXTVLCOPT:http-referrer=https://fastvid.xyz/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
+https://vidsports.me/media/2026/12/13/84v7ybFv8FeZ0/480/480_playlist.m3u8
+#EXTINF:-1 tvg-id="wrestling_5" group-title="Wrestling Live",Permalink to WWE Smackdown 12/11/26 – 11th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/11/2K4WmQyiQ7yBv/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_2" group-title="Wrestling Live",Permalink to ROH Wrestling 12/10/26 – 10th December 2026
+#EXTINF:-1 tvg-id="wrestling_6" group-title="Wrestling Live",Permalink to ROH Wrestling 12/10/26 – 10th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/11/nTYQHBOa4CmfY/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_3" group-title="Wrestling Live",Permalink to TNA Wrestling 12/10/26 – 10th December 2026
+#EXTINF:-1 tvg-id="wrestling_7" group-title="Wrestling Live",Permalink to TNA Wrestling 12/10/26 – 10th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/11/mvry9MndxY09A/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_4" group-title="Wrestling Live",Permalink to AEW Dynamite 12/9/26 – 9th December 2026
+#EXTINF:-1 tvg-id="wrestling_8" group-title="Wrestling Live",Permalink to AEW Dynamite 12/9/26 – 9th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/10/pOU0qNmy0dUQd/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_5" group-title="Wrestling Live",Permalink to WWE NxT 12/8/26 – 8th December 2026
+#EXTINF:-1 tvg-id="wrestling_9" group-title="Wrestling Live",Permalink to WWE NxT 12/8/26 – 8th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/09/nuH3xU8RwclWm/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_6" group-title="Wrestling Live",Permalink to WWE Raw 12/7/26 – 7th December 2026
+#EXTINF:-1 tvg-id="wrestling_10" group-title="Wrestling Live",Permalink to WWE Raw 12/7/26 – 7th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/08/dIJmYQn7zJS4n/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_7" group-title="Wrestling Live",Permalink to AEW Collision 12/5/26 – 5th December 2026
+#EXTINF:-1 tvg-id="wrestling_11" group-title="Wrestling Live",Permalink to AEW Collision 12/5/26 – 5th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/06/EFGKRXsFhVVvI/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_8" group-title="Wrestling Live",Permalink to UFC Fight Night Adesanya vs. Kopylov 12/5/26 – 5th December 2026
-#EXTVLCOPT:http-referrer=https://fastvid.xyz/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
-https://vidsports.me/media/2026/12/06/rj1TbQyBXftVh/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_9" group-title="Wrestling Live",Permalink to WWE Smackdown 12/4/26 – 4th December 2026
-#EXTVLCOPT:http-referrer=https://fastvid.xyz/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
-https://vidsports.me/media/2026/12/05/AzpVTkWPXyc40/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_10" group-title="Wrestling Live",Permalink to ROH Final Battle 2026 12/4/26 – 4th December 2026
-#EXTVLCOPT:http-referrer=https://fastvid.xyz/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
-https://vidsports.me/media/2026/12/05/vgQ1dyqEyk6Yw/480/480_playlist.m3u8
