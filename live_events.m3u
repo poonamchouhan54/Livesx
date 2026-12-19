@@ -1,14 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/it.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Sassuolo – Parma s-1
-https://emb.tvp55.xyz/p2p/?id=271217
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/it.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Sassuolo – Parma s-2
-https://emb.tvp55.xyz/p2p/?id=272064
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/it.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Sassuolo – Parma s-3
-https://emb.tvp55.xyz/p2p/?id=272224
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/it.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Sassuolo – Parma s-4
-https://emb.apl73.xyz/player/live.php?id=237230&w=512&h=288
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/it.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Sassuolo – Parma s-5
-https://emb.apl73.xyz/player/live.php?id=242757&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Mainz 05 – Cologne s-1
 https://emb.tvp55.xyz/p2p/?id=271219
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Mainz 05 – Cologne s-2
@@ -16,6 +6,8 @@ https://emb.tvp55.xyz/p2p/?id=272520
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Mainz 05 – Cologne s-3
 https://emb.tvp55.xyz/p2p/?id=272521
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Mainz 05 – Cologne s-4
+https://emb.apl73.xyz/player/live.php?id=272293&w=512&h=288
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Mainz 05 – Cologne s-5
 https://emb.apl73.xyz/player/live.php?id=267003&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Elversberg – Hamburg s-1
 https://emb.tvp55.xyz/p2p/?id=271164
@@ -70,16 +62,20 @@ https://emb.tvp55.xyz/p2p/?id=272571
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Augsburg – Paderborn s-4
 https://emb.tvp55.xyz/p2p/?id=272572
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Augsburg – Paderborn s-5
-https://aliez.click/tv/skybundes2de.php
+https://emb.apl73.xyz/player/live.php?id=210628&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Augsburg – Paderborn s-6
+https://aliez.click/tv/skybundes2de.php
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Augsburg – Paderborn s-7
 https://aliez.click/tv/ch2de.php
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Simulcast s-1
-https://emb.apl73.xyz/player/live.php?id=210963&w=512&h=288
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Simulcast s-2
 https://emb.tvp55.xyz/p2p/?id=265115
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Simulcast s-2
+https://emb.tvp55.xyz/p2p/?id=270942
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Simulcast s-3
 https://emb.tvp55.xyz/p2p/?id=265374
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Simulcast s-4
+https://emb.apl73.xyz/player/live.php?id=210963&w=512&h=288
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/de.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Simulcast s-5
 https://emb.apl73.xyz/player/live.php?id=228985&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-1
 https://emb.tvp55.xyz/p2p/?id=269869
@@ -88,50 +84,58 @@ https://emb.apl73.xyz/player/live.php?id=260252&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-3
 https://emb.apl73.xyz/player/live.php?id=216035&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-4
-https://emb.tvp55.xyz/p2p/?id=269489
+https://emb.tvp55.xyz/p2p/?id=272537
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-5
-https://emb.tvp55.xyz/p2p/?id=269774
+https://emb.tvp55.xyz/p2p/?id=270960
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-6
-https://emb.tvp55.xyz/p2p/?id=270620
+https://emb.tvp55.xyz/p2p/?id=269489
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-7
-https://emb.tvp55.xyz/p2p/?id=270624
+https://emb.tvp55.xyz/p2p/?id=269774
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-8
-https://emb.tvp55.xyz/p2p/?id=271029
+https://emb.tvp55.xyz/p2p/?id=270620
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-9
-https://emb.tvp55.xyz/p2p/?id=271158
+https://emb.tvp55.xyz/p2p/?id=270624
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-10
-https://emb.tvp55.xyz/p2p/?id=271203
+https://emb.tvp55.xyz/p2p/?id=271029
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-11
-https://emb.tvp55.xyz/p2p/?id=271207
+https://emb.tvp55.xyz/p2p/?id=271158
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-12
-https://emb.tvp55.xyz/p2p/?id=271212
+https://emb.tvp55.xyz/p2p/?id=271203
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-13
-https://emb.tvp55.xyz/p2p/?id=271930
+https://emb.tvp55.xyz/p2p/?id=271207
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-14
-https://emb.apl73.xyz/player/live.php?id=213687&w=512&h=288
+https://emb.tvp55.xyz/p2p/?id=271212
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-15
-https://emb.apl73.xyz/player/live.php?id=237285&w=512&h=288
+https://emb.tvp55.xyz/p2p/?id=271930
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-16
-https://emb.apl73.xyz/player/live.php?id=237328&w=512&h=288
+https://emb.apl73.xyz/player/live.php?id=272293&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-17
+https://emb.apl73.xyz/player/live.php?id=213687&w=512&h=288
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-18
+https://emb.apl73.xyz/player/live.php?id=237285&w=512&h=288
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-19
+https://emb.apl73.xyz/player/live.php?id=237328&w=512&h=288
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Manchester City – Hull City s-20
 https://emb.apl73.xyz/player/live.php?id=241816&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leeds Utd – Fulham s-1
-https://aliez.click/tv/optus3en.php?popy_stage=2
+https://emb.apl73.xyz/player/live.php?id=218426&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leeds Utd – Fulham s-2
-https://emb.tvp55.xyz/p2p/?id=270618
+https://aliez.click/tv/optus3en.php?popy_stage=2
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leeds Utd – Fulham s-3
-https://emb.tvp55.xyz/p2p/?id=270961
+https://emb.tvp55.xyz/p2p/?id=270618
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leeds Utd – Fulham s-4
-https://emb.tvp55.xyz/p2p/?id=271114
+https://emb.tvp55.xyz/p2p/?id=270961
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leeds Utd – Fulham s-5
-https://emb.tvp55.xyz/p2p/?id=271211
+https://emb.tvp55.xyz/p2p/?id=271114
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leeds Utd – Fulham s-6
-https://emb.tvp55.xyz/p2p/?id=271214
+https://emb.tvp55.xyz/p2p/?id=271211
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leeds Utd – Fulham s-7
-https://emb.tvp55.xyz/p2p/?id=271763
+https://emb.tvp55.xyz/p2p/?id=271214
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leeds Utd – Fulham s-8
-https://emb.tvp55.xyz/p2p/?id=271844
+https://emb.tvp55.xyz/p2p/?id=271763
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leeds Utd – Fulham s-9
+https://emb.tvp55.xyz/p2p/?id=271844
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Leeds Utd – Fulham s-10
 https://emb.apl73.xyz/player/live.php?id=261876&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Bournemouth – Coventry City s-1
 https://aliez.click/tv/optus2en.php
@@ -142,6 +146,8 @@ https://emb.tvp55.xyz/p2p/?id=271777
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Bournemouth – Coventry City s-4
 https://emb.tvp55.xyz/p2p/?id=271875
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Bournemouth – Coventry City s-5
+https://emb.apl73.xyz/player/live.php?id=260253&w=512&h=288
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Bournemouth – Coventry City s-6
 https://emb.apl73.xyz/player/live.php?id=261888&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/en.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Simulcast s-1
 https://aliez.click/tv/optus1en.php
@@ -185,40 +191,12 @@ https://aliez.click/tv/beinlaligaes.php
 https://emb.tvp55.xyz/p2p/?id=270504
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",World Masters s-2
 https://emb.tvp55.xyz/p2p/?id=270977
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",World Championships s-1
-https://emb.tvp55.xyz/p2p/?id=271163
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",World Championships s-2
-https://emb.tvp55.xyz/p2p/?id=271221
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/snooker.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Scottish Open s-1
 https://emb.tvp55.xyz/p2p/?id=272617
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/snooker.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Scottish Open s-2
 https://emb.apl73.xyz/player/live.php?id=230233&w=512&h=288
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/tt.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",German Championship s-1
 https://emb.tvp55.xyz/p2p/?id=271031
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Petrolul – Voluntari s-1
-https://emb.tvp55.xyz/p2p/?id=268644
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Petrolul – Voluntari s-2
-https://emb.tvp55.xyz/p2p/?id=271169
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Petrolul – Voluntari s-3
-https://aliez.click/sx/digi1ro.php
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/it.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Benevento – Pisa s-1
-https://emb.tvp55.xyz/p2p/?id=271064
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/it.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Benevento – Pisa s-2
-https://emb.tvp55.xyz/p2p/?id=268967
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/it.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Benevento – Pisa s-3
-https://emb.tvp55.xyz/p2p/?id=270757
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/it.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Benevento – Pisa s-4
-https://emb.tvp55.xyz/p2p/?id=271851
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Varazdin – Lokomotiva Zagreb s-1
-https://emb.tvp55.xyz/p2p/?id=269917
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Varazdin – Lokomotiva Zagreb s-2
-https://aliez.click/tv/maxsport1hr.php
-#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Varazdin – Lokomotiva Zagreb s-3
-https://aliez.click/tv/ch1hr.php
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/pt.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Amarante – Chaves s-1
-https://emb.tvp55.xyz/p2p/?id=268995
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/pt.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Amarante – Chaves s-2
-https://emb.tvp55.xyz/p2p/?id=269895
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/vtb.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Parma Perm – CSKA Moscow s-1
 https://emb.tvp55.xyz/p2p/?id=271016
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/vtb.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Parma Perm – CSKA Moscow s-2
@@ -227,6 +205,8 @@ https://emb.tvp55.xyz/p2p/?id=271223
 https://emb.tvp55.xyz/p2p/?id=269410
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/plusliga.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",LKPS Lublin – Projekt Warszawa s-2
 https://emb.tvp55.xyz/p2p/?id=271209
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Stormers – Lions s-1
+https://emb.tvp55.xyz/p2p/?id=268822
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Legia – Twarde Pierniki s-1
 https://emb.tvp55.xyz/p2p/?id=269635
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/vb.jpg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Zlin – Kladno s-1
