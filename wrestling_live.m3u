@@ -1,12 +1,12 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="wrestling_1" group-title="Wrestling Live",Permalink to AEW Worlds End 2026 PPV 12/19/26 – 19th December 2026
-#EXTVLCOPT:http-referrer=https://26hrwgorfcmh.windows-devs.top/group2/secure2/?line=108085_LQ
+#EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
-https://26hrwgorfcmh.windows-devs.top/AccessLog2/108085_LQ/apache.m3u8?md5=L_jXp0JrV6BSG8YJm8yQlA&expires=1797770986
+https://vidsports.me/media/2026/12/20/VtsFhmg1fSUos/480/480_playlist.m3u8
 #EXTINF:-1 tvg-id="wrestling_2" group-title="Wrestling Live",Permalink to AEW Collision 12/19/26 – 19th December 2026
-#EXTVLCOPT:http-referrer=https://26hrwgorfcmh.windows-devs.top/group2/secure2/?line=108085_SD
+#EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
-https://26hrwgorfcmh.windows-devs.top/AccessLog2/108085_SD/apache.m3u8?md5=Mes0A_PW5HF3llROG8Pr6g&expires=1797771000
+https://vidsports.me/media/2026/12/20/bpzq1dyBLlJWd/480/480_playlist.m3u8
 #EXTINF:-1 tvg-id="wrestling_3" group-title="Wrestling Live",Permalink to WWE Smackdown 12/18/26 – 18th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
@@ -43,7 +43,3 @@ https://vidsports.me/media/2026/12/13/aZ6PcFGYKcUmx/480/480_playlist.m3u8
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/13/larYkyMb27tU6/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_12" group-title="Wrestling Live",Permalink to WWE Wrestlepalooza 2026 PPV 12/12/26 – 12th December 2026
-#EXTVLCOPT:http-referrer=https://fastvid.xyz/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
-https://vidsports.me/media/2026/12/13/3JAXhtP2bWpux/480/480_playlist.m3u8
