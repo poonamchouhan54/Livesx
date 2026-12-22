@@ -1,45 +1,49 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="wrestling_1" group-title="Wrestling Live",Permalink to AEW Worlds End 2026 PPV 12/19/26 – 19th December 2026
+#EXTINF:-1 tvg-id="wrestling_1" group-title="Wrestling Live",Permalink to WWE Raw 12/21/26 – 21st December 2026
+#EXTVLCOPT:http-referrer=https://fastvid.xyz/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
+https://vidsports.me/media/2026/12/22/OtHKmDMMKH09w/480/480_playlist.m3u8
+#EXTINF:-1 tvg-id="wrestling_2" group-title="Wrestling Live",Permalink to AEW Worlds End 2026 PPV 12/19/26 – 19th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/20/VtsFhmg1fSUos/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_2" group-title="Wrestling Live",Permalink to AEW Collision 12/19/26 – 19th December 2026
+#EXTINF:-1 tvg-id="wrestling_3" group-title="Wrestling Live",Permalink to AEW Collision 12/19/26 – 19th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/20/bpzq1dyBLlJWd/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_3" group-title="Wrestling Live",Permalink to WWE Smackdown 12/18/26 – 18th December 2026
+#EXTINF:-1 tvg-id="wrestling_4" group-title="Wrestling Live",Permalink to WWE Smackdown 12/18/26 – 18th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/19/nhpjOjtMfJtxf/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_4" group-title="Wrestling Live",Permalink to ROH Wrestling 12/17/26 – 17th December 2026
+#EXTINF:-1 tvg-id="wrestling_5" group-title="Wrestling Live",Permalink to ROH Wrestling 12/17/26 – 17th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/18/E7IBmdH2f2cSh/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_5" group-title="Wrestling Live",Permalink to TNA Wrestling 12/17/26 – 17th December 2026
+#EXTINF:-1 tvg-id="wrestling_6" group-title="Wrestling Live",Permalink to TNA Wrestling 12/17/26 – 17th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/18/oRjNKmgZMnrop/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_6" group-title="Wrestling Live",Permalink to AEW Dynamite Collision 3hr Special 12/16/26 – 16th December 2026
+#EXTINF:-1 tvg-id="wrestling_7" group-title="Wrestling Live",Permalink to AEW Dynamite Collision 3hr Special 12/16/26 – 16th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/17/qV27QbegKqgjD/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_7" group-title="Wrestling Live",Permalink to WWE NxT 12/15/26 – 15th December 2026
+#EXTINF:-1 tvg-id="wrestling_8" group-title="Wrestling Live",Permalink to WWE NxT 12/15/26 – 15th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/16/9cYj3LSfvUlbK/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_8" group-title="Wrestling Live",Permalink to WWE Raw John Cena Classic 2026 12/14/26 – 14th December 2026
+#EXTINF:-1 tvg-id="wrestling_9" group-title="Wrestling Live",Permalink to WWE Raw John Cena Classic 2026 12/14/26 – 14th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/15/gRNsiuSCo5ec6/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_9" group-title="Wrestling Live",Permalink to WWE Raw 12/14/26 – 14th December 2026
+#EXTINF:-1 tvg-id="wrestling_10" group-title="Wrestling Live",Permalink to WWE Raw 12/14/26 – 14th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/15/NdZruU8wl1T2N/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_10" group-title="Wrestling Live",Permalink to UFC 335: Oliveira vs. Lopes PPV Pay Per View 12/12/26 – 12th December 2026
+#EXTINF:-1 tvg-id="wrestling_11" group-title="Wrestling Live",Permalink to UFC 335: Oliveira vs. Lopes PPV Pay Per View 12/12/26 – 12th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/13/aZ6PcFGYKcUmx/480/480_playlist.m3u8
-#EXTINF:-1 tvg-id="wrestling_11" group-title="Wrestling Live",Permalink to WWE NxT Tables Ladders & Chairs 2026 12/12/26 – 12th December 2026
+#EXTINF:-1 tvg-id="wrestling_12" group-title="Wrestling Live",Permalink to WWE NxT Tables Ladders & Chairs 2026 12/12/26 – 12th December 2026
 #EXTVLCOPT:http-referrer=https://fastvid.xyz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
 https://vidsports.me/media/2026/12/13/larYkyMb27tU6/480/480_playlist.m3u8
