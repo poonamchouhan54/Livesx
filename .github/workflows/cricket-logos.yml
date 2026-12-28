@@ -1,0 +1,39 @@
+name: Update Cricket VS Logos in M3U
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [update-cricket-logos]
+  schedule:
+    - cron: "0 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pillow requests
+
+      - name: Run updater
+        env:
+          RAW_LOGO_BASE: "https://raw.githubusercontent.com/${{ github.repository }}/main/logos"
+        run: python3 scripts/update_cricket_logos.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add combined_events.m3u logos/
+          git diff --staged --quiet || git commit -m "Update cricket VS flag logos in M3U"
+          git push
