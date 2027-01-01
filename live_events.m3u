@@ -1,4 +1,10 @@
 #EXTM3U
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Anaheim – New Jersey s-1
+https://emb.tvp86.xyz/p2p/?id=270950
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Anaheim – New Jersey s-2
+https://emb.apl130.xyz/player/live.php?id=258017&w=512&h=288
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nhl.jpeg" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",San Jose – Philadelphia s-1
+https://emb.tvp86.xyz/p2p/?id=271656
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nba.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Washington – San Antonio s-1
 https://emb.tvp86.xyz/p2p/?id=272556
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/nba.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Washington – San Antonio s-2
@@ -39,3 +45,13 @@ https://emb.tvp86.xyz/p2p/?id=270198
 https://emb.tvp86.xyz/p2p/?id=272068
 #EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Georgia Bulldogs – BYU Cougars s-4
 https://emb.tvp86.xyz/p2p/?id=268955
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/tennis.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",France – United Kingdom s-1
+https://emb.tvp86.xyz/p2p/?id=268995
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/tennis.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",France – United Kingdom s-2
+https://emb.tvp86.xyz/p2p/?id=270756
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Livesx/main/myimg/tennis.png" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",France – United Kingdom s-3
+https://emb.tvp86.xyz/p2p/?id=271209
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Diane Parry (W) – Emma Raducanu (W) s-1
+https://emb.tvp86.xyz/p2p/?id=272353
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflWrcis31efacM8R_JLv6YHRC-GND9ctj1vbe184ZQOvOd2V4heknEsuo&s=10" group-title="✨✦ʟɪᴠᴇ ꜱᴛʀᴇᴀᴍ✦✨",Diane Parry (W) – Emma Raducanu (W) s-2
+https://emb.tvp86.xyz/p2p/?id=271777
